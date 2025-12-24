@@ -21,10 +21,10 @@
       final: prev:
       let
         pname = "orca-slicer-nightly";
-        version = "nightly-2025-12-19";
+        version = "nightly-2025-12-24";
         src = pkgs.fetchurl {
           url = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/nightly-builds/OrcaSlicer_Linux_AppImage_Ubuntu2404_nightly.AppImage";
-          hash = "sha256-Trxe4lLy6u61Zm4X3mj0v0UnAdOaUfiwlCA/usO8C0s=";
+          hash = "sha256-9ugR9DzZp/pG5AuQqGq2qYzpd8M37L83QhnICfluaRg=";
         };
         appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
       in
