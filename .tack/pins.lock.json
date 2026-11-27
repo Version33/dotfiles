@@ -1,22 +1,22 @@
 {
   "$declared": {
-    "ableton-linux": "github:shibco/ableton-linux?rev=1b1f596d17bb86675117f2ec315acd21b143e88c",
-    "audio-nix": "github:polygon/audio.nix?rev=3da0962c21f0de2559fb5185a9fd4e10fc9ae326",
+    "ableton-linux": "github:shibco/ableton-linux",
+    "audio-nix": "github:polygon/audio.nix",
     "evo-control": "github:briannadon/evo-control?rev=17043c73fa48378d130f9d85b14d687f886f2881",
     "feedback-nightly": "https://github.com/got-feedback/feedBack-desktop/releases/download/nightly/feedback-0.3.0-x86_64.AppImage",
-    "fenix": "github:nix-community/fenix?rev=c0e82cad53833b053f4e1ec2c596cb3b18f00cbf",
-    "flake-parts": "github:hercules-ci/flake-parts?rev=ea2630b7470978622c7689a1ff75d2b389175399",
-    "freenet": "github:freenet/freenet-core?rev=49227d8bf763687541ab31d9a2e25aca4f27c88a",
-    "import-tree": "github:vic/import-tree?rev=eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
-    "lanzaboote": "github:nix-community/lanzaboote?rev=69c7f74b872aae4f360bdd0050106e0fddfed7aa",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable?rev=2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-    "nvf": "github:NotAShelf/nvf?rev=f6a21f9c22e9ddf9cf88f9faf31d82985058ba14",
+    "fenix": "github:nix-community/fenix",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "freenet": "github:freenet/freenet-core",
+    "import-tree": "github:vic/import-tree",
+    "lanzaboote": "github:nix-community/lanzaboote",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "nvf": "github:NotAShelf/nvf",
     "orca-slicer": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage",
-    "septabee": "github:Ap6661/septabee-flake?rev=4852e0f335cfcea7b627987f06e487eaa075e4db",
+    "septabee": "github:Ap6661/septabee-flake",
     "tack": "github:manic-systems/tack",
-    "tobiifree": "github:Aetherall/tobiifree?rev=a1461b15eb32f26181d60af4e8d1cd45fb87eb76",
-    "treefmt-nix": "github:numtide/treefmt-nix?rev=b7b56d3c8833016c650ca542b1230e6130299741",
-    "wrapper-modules": "github:BirdeeHub/nix-wrapper-modules?rev=dd4d2130b3e1df56837b11a9be025fcd2774030c"
+    "tobiifree": "github:Aetherall/tobiifree",
+    "treefmt-nix": "github:numtide/treefmt-nix",
+    "wrapper-modules": "github:BirdeeHub/nix-wrapper-modules"
   },
   "ableton-linux": {
     "type": "github",
@@ -59,9 +59,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "c0e82cad53833b053f4e1ec2c596cb3b18f00cbf",
-    "narHash": "sha256-I4XtLHtuQa4roY8uky/9PqPSpm5sqt6uWkmY5eRxzN0=",
-    "lastModified": 1795540720,
+    "rev": "e1d61eced75126471e69a90f58502c138e50014a",
+    "narHash": "sha256-49zoYsywWHYYXhw2RYhWWwGlATaDejGSVwVgDFoqvTE=",
+    "lastModified": 1795796693,
     "public": true
   },
   "flake-parts": {
@@ -77,9 +77,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "49227d8bf763687541ab31d9a2e25aca4f27c88a",
-    "narHash": "sha256-ZSPeIfjsArYAYxZ03DnqRTU1ZRpM5CqeADoIxE+ecNg=",
-    "lastModified": 1795611161,
+    "rev": "35922adfb4fb260a9b5c2418d54fdbe1548424aa",
+    "narHash": "sha256-ALCJ6+/DC2lCImsBmopaCefkRj5j2FmHjmwlSfr2Y2E=",
+    "lastModified": 1795791581,
     "public": true
   },
   "import-tree": {
@@ -113,9 +113,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "nvf",
-    "rev": "f6a21f9c22e9ddf9cf88f9faf31d82985058ba14",
-    "narHash": "sha256-iZtLZ2bh2F1dvxiYYQNhXZTy7c2Lw9DpkD+Laq/pcog=",
-    "lastModified": 1794941510,
+    "rev": "ee07579419e4e020c017b2d9817d8245d167a6fb",
+    "narHash": "sha256-b6aWfz15e6TTc+soIryw4cUVUU4U/DD/Rq3FU2RisTg=",
+    "lastModified": 1795728245,
     "public": true
   },
   "orca-slicer": {
@@ -144,9 +144,9 @@
     "type": "github",
     "owner": "Ap6661",
     "repo": "septabee-flake",
-    "rev": "4852e0f335cfcea7b627987f06e487eaa075e4db",
-    "narHash": "sha256-eo/KaWPGBGdRsGUNJCQrinRHmfe1Jq/03mA0qvkKIns=",
-    "lastModified": 1794860575,
+    "rev": "0079c50c45902237d06749eadb378665ad85b445",
+    "narHash": "sha256-RdPH7cI4+/Sn5w6FBJHmAF6eJb0iyfPh4XmMeH/baxo=",
+    "lastModified": 1795711315,
     "public": true
   },
   "tack": {
