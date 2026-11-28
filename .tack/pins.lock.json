@@ -77,9 +77,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "35922adfb4fb260a9b5c2418d54fdbe1548424aa",
-    "narHash": "sha256-ALCJ6+/DC2lCImsBmopaCefkRj5j2FmHjmwlSfr2Y2E=",
-    "lastModified": 1795791581,
+    "rev": "dc1dc266163563f6dc7f0ec0f93b4b721caaa909",
+    "narHash": "sha256-IMfa8jSMYNPebMbVcYp/UoqMc8J+WvIuDi7RvIbbLXs=",
+    "lastModified": 1795839018,
     "public": true
   },
   "import-tree": {
