@@ -17,6 +17,7 @@
           btop
           lazygit
           herdr
+          instantcli # `ins`; source is a tag-following tack pin
           atuin
           tealdeer
           superfile

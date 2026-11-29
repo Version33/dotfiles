@@ -107,3 +107,8 @@ unpack = "file"
 url    = "https://github.com/got-feedback/feedBack-desktop/releases/download/nightly/feedback-0.3.0-x86_64.AppImage"
 type   = "fixed"
 unpack = "file"
+
+[inputs.instantcli]
+url = "github:instantOS/instantCLI"
+type = "fetch"
+tag = "v{version}"
