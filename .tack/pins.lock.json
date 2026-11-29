@@ -8,6 +8,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "freenet": "github:freenet/freenet-core",
     "import-tree": "github:vic/import-tree",
+    "instantcli": "github:instantOS/instantCLI",
     "lanzaboote": "github:nix-community/lanzaboote",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nvf": "github:NotAShelf/nvf",
@@ -90,6 +91,21 @@
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
     "public": true
+  },
+  "instantcli": {
+    "type": "github",
+    "owner": "instantOS",
+    "repo": "instantCLI",
+    "rev": "5b9931db51e2b6e40f89623524b76cf503e9cd51",
+    "narHash": "sha256-XTX6ob/OnJ2l/lKOtL3oIXRhL5ogQ8gJNGkc3KLE+pk=",
+    "lastModified": 1795877878,
+    "archive": {
+      "hash": "sha256-1lwi5dn2eEAWgH5ukTpEJdENtEKKBei3j5QigF3ovyA=",
+      "outHash": "sha256-wNZetz8RIU4OMOhkpSALGD2QTYE9kVHpf1eH2QWiAK4="
+    },
+    "public": true,
+    "tag": "v0.18.0",
+    "version": "0.18.0"
   },
   "lanzaboote": {
     "type": "github",
