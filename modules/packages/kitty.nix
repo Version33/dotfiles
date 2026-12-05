@@ -12,6 +12,7 @@
         cursor_trail = 3;
 
         copy_on_select = "clipboard";
+        map = [ "ctrl+v paste_from_clipboard" ];
         allow_remote_control = "socket-only";
         listen_on = "unix:@mykitty";
         shell_integration = "enabled";
