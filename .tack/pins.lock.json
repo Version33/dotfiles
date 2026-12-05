@@ -60,9 +60,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "4c6448693c6aa45850e98cb42a7e47e08b8bfd84",
-    "narHash": "sha256-r5W1jkt5TBJxSLr99YIeXF35AyOLC39Mhkm4iZxDD6M=",
-    "lastModified": 1796176042,
+    "rev": "230493e5919b9cd4d5f422972ed82b336e54012e",
+    "narHash": "sha256-BQMMgsXafB1zGeo4ewrupIBeywoAOIYPHa90LmtxuWo=",
+    "lastModified": 1796394809,
     "public": true
   },
   "flake-parts": {
@@ -78,9 +78,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "02ef8c6429967beb5f8dba6667bdf1fddb986429",
-    "narHash": "sha256-txGH6nkQbG6n9bXz/AKsiQgOWHZsuPRRnI54Lr8XVOM=",
-    "lastModified": 1796267586,
+    "rev": "6f16770e100d3213c832c4cab465df51be979bc0",
+    "narHash": "sha256-5mCz66b9nsJb/607VVMprN5tfDwZp1/CFa8IVmoP20A=",
+    "lastModified": 1796422937,
     "public": true
   },
   "import-tree": {
@@ -96,16 +96,16 @@
     "type": "github",
     "owner": "instantOS",
     "repo": "instantCLI",
-    "rev": "5b9931db51e2b6e40f89623524b76cf503e9cd51",
-    "narHash": "sha256-XTX6ob/OnJ2l/lKOtL3oIXRhL5ogQ8gJNGkc3KLE+pk=",
-    "lastModified": 1795877878,
+    "rev": "1bf99729eeb6236763f46dae5194dbaf74eb4d0c",
+    "narHash": "sha256-wI3Kdfsn9nvJFwbj3Zwfi0NHyyuiggzJvja+nXdbS2Q=",
+    "lastModified": 1796393125,
     "archive": {
-      "hash": "sha256-1lwi5dn2eEAWgH5ukTpEJdENtEKKBei3j5QigF3ovyA=",
-      "outHash": "sha256-wNZetz8RIU4OMOhkpSALGD2QTYE9kVHpf1eH2QWiAK4="
+      "hash": "sha256-r6qXKHKzzhRpuEy5J7QlBjbYRkW3PciVl4mDHWDp6Sc=",
+      "outHash": "sha256-PyMLEJ6tmYqqCleqAgteuzJIIXaMLezJFS8IxKW6xkU="
     },
     "public": true,
-    "tag": "v0.18.0",
-    "version": "0.18.0"
+    "tag": "v0.19.0",
+    "version": "0.19.0"
   },
   "lanzaboote": {
     "type": "github",
@@ -144,9 +144,9 @@
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "9e0a0845515f823aeacd03f4b632cdf9a4a3538e",
-    "narHash": "sha256-wygZSkluXT7d5Nl5jb1o/ExivPVQ04kJvUnBIgEr7ak=",
-    "lastModified": 1796169377
+    "rev": "8331f2ce9a3b914946c6ae16befe4d13b4c2cfc4",
+    "narHash": "sha256-Ey/L3zgovrxMa62LMsJReikBRVKFs/ZNGDaZBaceQsM=",
+    "lastModified": 1796297203
   },
   "rust-overlay": {
     "type": "github",
@@ -189,9 +189,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "treefmt-nix",
-    "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
-    "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
-    "lastModified": 1795894162,
+    "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+    "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+    "lastModified": 1796276933,
     "public": true
   },
   "wrapper-modules": {
