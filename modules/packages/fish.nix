@@ -90,6 +90,7 @@
               alias conf "z ~/.config"
               alias nixos "z /etc/nixos"
               alias nswitch "sudo nixos-rebuild switch --flake /etc/nixos#k0or"
+              alias reboot-windows "systemctl reboot --boot-loader-entry=auto-windows"
               alias nsgc "sudo nix-store --gc"
               alias ngc "sudo nix-collect-garbage -d"
               alias ngc7 "sudo nix-collect-garbage --delete-older-than 7d"

@@ -44,7 +44,7 @@ url = "github:numtide/treefmt-nix"
 url = "github:manic-systems/tack"
 tag = "v{version}"
 
-# Security (used by modules/boot/_secure-boot.nix, currently disabled)
+# Security (used by modules/boot/secure-boot.nix)
 [inputs.lanzaboote]
 url = "github:nix-community/lanzaboote"
 
