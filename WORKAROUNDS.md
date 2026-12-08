@@ -79,7 +79,10 @@ frames whenever it resolves as clock master: 66–72% ping loss, hardware
 `rx_errors` climbing; as slave the link is clean. Since 2026-11-16 the gateway
 no longer claims master, so every link training (resume, replug, `ethtool -r`)
 is a coin flip. A boot oneshot runs `ethtool -s enp10s0 master-slave
-forced-slave`. No link against a partner that also forces slave.
+forced-slave`, going through `preferred-slave` first when the PHY register
+still reads forced from the previous boot: the kernel skips a no-change
+request, and the setting then vanishes at the first resume. No link against a
+partner that also forces slave.
 **Remove when** `ethtool enp10s0` shows `master-slave status: slave` on ~10
 consecutive retrains with the unit disabled (gateway firmware change), or the
 NIC/gateway is replaced.
