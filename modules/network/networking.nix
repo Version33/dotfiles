@@ -1,6 +1,9 @@
 {
   flake.modules.nixos.networking =
     { pkgs, lib, ... }:
+    let
+      ethtool = lib.getExe pkgs.ethtool;
+    in
     {
       networking = {
         hostName = "k0or";
@@ -29,10 +32,18 @@
           Type = "oneshot";
           RemainAfterExit = true;
           ExecStart = pkgs.writeShellScript "rtl8126-forced-slave" ''
-            # The PHY only attaches once networkd brings the link up; until
-            # then the setting is rejected.
+            # The kernel accepts but skips a request for the value the PHY
+            # register already reads, and that register outlives a reboot.
+            # phylib then never learns the setting and does not restore it
+            # when S3 resets the PHY. Leave forced-slave first so the set
+            # that follows is a real change. No cfg is reported until
+            # networkd has brought the link up and the PHY was polled once.
             for _ in $(${pkgs.coreutils}/bin/seq 60); do
-              ${lib.getExe pkgs.ethtool} -s enp10s0 master-slave forced-slave 2>/dev/null && exit 0
+              case "$(${ethtool} enp10s0 2>/dev/null | ${pkgs.gnused}/bin/sed -n 's/.*master-slave cfg: //p')" in
+                "") ;;
+                "forced slave") ${ethtool} -s enp10s0 master-slave preferred-slave ;;
+                *) ${ethtool} -s enp10s0 master-slave forced-slave && exit 0 ;;
+              esac
               ${pkgs.coreutils}/bin/sleep 0.5
             done
             exit 1
