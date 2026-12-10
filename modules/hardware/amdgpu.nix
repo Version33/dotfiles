@@ -36,7 +36,9 @@
             "1002:7550-1EAE:8811-0000:03:00.0" = {
               # Default 304 W. Hardware max is 374 W with overdrive.
               power_cap = 340.0;
-              voltage_offset = -100;
+              # mV, range -200..0. -100 passed benchmarks but caused a GPU
+              # reset and artifacts in Deadlock within 30 min.
+              voltage_offset = -50;
               fan_control_enabled = true;
               fan_control_settings = {
                 mode = "curve";

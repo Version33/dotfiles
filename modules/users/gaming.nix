@@ -18,7 +18,7 @@
     {
       environment.systemPackages = with pkgs; [
         mangohud
-        nvtopPackages.amd # per-process GPU utilisation / VRAM
+        nvtop # per-process GPU utilisation / VRAM
         radeontop # AMD per-unit load (shader, VGT, TC...)
       ];
 
