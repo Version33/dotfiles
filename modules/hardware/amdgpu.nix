@@ -32,22 +32,11 @@
           };
           apply_settings_timer = 5;
           gpus = {
-            # RX 9070 XT (XFX); id from `lact cli list-gpus`.
-            # Usual RDNA4 overclock: undervolt + ~10% more power, clock offset
-            # left at 0 (the card boosts higher by itself on the saved voltage).
+            # RX 9070 XT (XFX)
             "1002:7550-1EAE:8811-0000:03:00.0" = {
               # Default 304 W. Hardware max is 374 W with overdrive.
               power_cap = 340.0;
-              # mV, range -200..0. Benchmarked 0 to -125 (Cyberpunk 2077 path
-              # tracing, 4K): still gaining at -125 with no errors; -100 keeps
-              # 25 mV of margin and gives +4.5% fps at the same power. Games
-              # crashing or a GPU reset in the kernel log: back off 10-25 mV.
               voltage_offset = -100;
-              # Fan curve: hotspot (junction) °C -> speed. The firmware wants
-              # exactly 5 points, 25-100 °C and 0.15-1.0. Measured: 0.61 is
-              # about 2270 rpm. Slightly steeper than stock (about 1750 rpm at
-              # 77 °C) to pull down memory, which sat at 86-88 °C under load
-              # (critical is 108 °C); aims for about 2000 rpm at full load.
               fan_control_enabled = true;
               fan_control_settings = {
                 mode = "curve";
