@@ -26,9 +26,11 @@
       # inside Steam's FHS sandbox. gamemode already handles priority.
       programs.gamescope.enable = true;
 
-      # System-wide default; ~/.config/MangoHud/MangoHud.conf or a per-game
-      # <exe>.conf still takes precedence (MangoHud reads /etc last).
-      environment.etc."MangoHud.conf".text = ''
+      # Per-user default, linked into ~/.config so it is visible inside Steam's
+      # sandbox (/etc/MangoHud.conf is not). A per-game <exe>.conf next to it
+      # still takes precedence.
+      systemd.user.tmpfiles.rules = [
+        "L+ %h/.config/MangoHud/MangoHud.conf - - - - ${pkgs.writeText "MangoHud.conf" ''
         # Layout
         legacy_layout=0
         position=top-left
@@ -44,7 +46,8 @@
         fps_limit=0
         fps_metrics=avg,0.01
 
-        # GPU
+        # GPU — gpu_list index 0 is the RX 9070 XT; hides the iGPU
+        gpu_list=0
         gpu_stats
         gpu_core_clock
         gpu_mem_clock
@@ -54,12 +57,13 @@
         throttling_status
         vram
 
-        # CPU — core_load is what reveals a single-thread bottleneck
+        # CPU — core_load is what reveals a single-thread bottleneck;
+        # core_bars draws it as one row of bars instead of a line per core
         cpu_stats
         cpu_mhz
         cpu_temp
-        cpu_power
         core_load
+        core_bars
         ram
 
         # Context
@@ -76,6 +80,7 @@
         log_interval=0
         output_folder=~/mangohud-logs
         benchmark_percentiles=97,AVG,1,0.1
-      '';
+        ''}"
+      ];
     };
 }
