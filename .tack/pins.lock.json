@@ -3,7 +3,6 @@
     "ableton-linux": "github:shibco/ableton-linux",
     "audio-nix": "github:polygon/audio.nix",
     "evo-control": "github:briannadon/evo-control?rev=17043c73fa48378d130f9d85b14d687f886f2881",
-    "feedback-nightly": "https://github.com/got-feedback/feedBack-desktop/releases/download/nightly/feedback-0.3.0-x86_64.AppImage",
     "fenix": "github:nix-community/fenix",
     "flake-parts": "github:hercules-ci/flake-parts",
     "freenet": "github:freenet/freenet-core",
@@ -49,12 +48,6 @@
       "outHash": "sha256-ZOmbAx4KQmNF/TIFrEmDvsEIFtG041YqyDPuPu+G4PE="
     },
     "public": true
-  },
-  "feedback-nightly": {
-    "type": "fixed",
-    "url": "https://github.com/got-feedback/feedBack-desktop/releases/download/nightly/feedback-0.3.0-x86_64.AppImage",
-    "sha256": "sha256-5VvadJ26XQa+MjgFW8tnmA4Bzjc6ScMUpL8uEeGW7/Y=",
-    "unpack": "file"
   },
   "fenix": {
     "type": "github",

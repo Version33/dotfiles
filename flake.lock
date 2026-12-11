@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "feedback-bin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1,
+        "narHash": "sha256-XUVZmOfRKP1ofQv6Kzfti9Xi/SX88YE8ki5w+L5oXiU=",
+        "type": "tarball",
+        "url": "file:///home/vee/Proprietary/feedback/feedback-0.3.0-nightly-extracted.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "file:///home/vee/Proprietary/feedback/feedback-0.3.0-nightly-extracted.tar.zst"
+      }
+    },
     "hueforge-bin": {
       "flake": false,
       "locked": {
@@ -14,6 +27,7 @@
     },
     "root": {
       "inputs": {
+        "feedback-bin": "feedback-bin",
         "hueforge-bin": "hueforge-bin"
       }
     }

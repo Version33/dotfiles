@@ -87,6 +87,18 @@ partner that also forces slave.
 consecutive retrains with the unit disabled (gateway firmware change), or the
 NIC/gateway is replaced.
 
+### feedback-salvaged — `modules/packages/feedback.nix`, `flake.nix`
+`github.com/got-feedback/feedBack-desktop` and its rolling `nightly` release
+went 404 on 2026-12-11 (org shows no public repos), and the pinned AppImage was
+no longer in the store. The package is built from the unpacked tree of the
+last nightly, archived at
+`~/Proprietary/feedback/feedback-0.3.0-nightly-extracted.tar.zst` and wired in
+as the native flake input `feedback-bin`. That file is the only copy: losing
+it breaks the build.
+**Remove when** upstream publishes releases again: restore a `type = "fixed"`,
+`unpack = "file"` tack pin on the AppImage URL and go back to
+`appimageTools.wrapType2`.
+
 ## Deliberately not listed
 Pinned inputs in `.tack/pins.toml` (evo-control rev, AppImage URLs,
 ableton-linux not following nixpkgs). Those are version pins with bump

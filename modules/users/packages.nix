@@ -25,7 +25,7 @@
           ableton-live
           goofcord
           proton-drive
-          feedback
+          feedback # frozen local snapshot, upstream gone; see WORKAROUNDS.md (feedback-salvaged)
           godot
           orca-slicer # pinned release AppImage; bump URL in .tack/pins.toml then `tack update orca-slicer`
           hueforge # proprietary; bump via new AppImage + version in modules/packages/hueforge.nix

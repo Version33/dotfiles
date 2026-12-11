@@ -1,8 +1,8 @@
 # tack pins. edit by hand or with tack add / rm
 # nix reads pins.lock.json; this file drives `tack update`
 #
-# The one input that is NOT here is hueforge-bin: a local single file can't be
-# a tack pin, so it stays a native flake input in flake.nix (locked in flake.lock).
+# Not here: hueforge-bin and feedback-bin. Local files can't be tack pins, so
+# they stay native flake inputs in flake.nix (locked in flake.lock).
 
 # Inputs with these names, at any depth, follow our pin of that name.
 [all_follow]
@@ -97,14 +97,6 @@ url = "github:Ap6661/septabee-flake"
 # then `tack update orca-slicer`.
 [inputs.orca-slicer]
 url    = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage"
-type   = "fixed"
-unpack = "file"
-
-# fee[dB]ack nightly AppImage. `nightly` is a rolling tag: upstream re-uploads
-# the same asset URL on every build; the lock pins a snapshot by hash. A plain
-# `tack update` refuses to move it; bump with `tack update --accept feedback-nightly`.
-[inputs.feedback-nightly]
-url    = "https://github.com/got-feedback/feedBack-desktop/releases/download/nightly/feedback-0.3.0-x86_64.AppImage"
 type   = "fixed"
 unpack = "file"
 
