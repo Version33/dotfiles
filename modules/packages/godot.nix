@@ -2,10 +2,11 @@
   perSystem =
     { lib, pkgs, ... }:
     let
-      # Upstream dev prereleases aren't in nixpkgs; use the official binary.
+      # Tracks the newest upstream build (prereleases included), which nixpkgs
+      # lags behind; use the official binary.
       # Bump with `nix run .#godot-dev-update`.
-      version = "4.8-beta2";
-      hash = "sha256-HtDdKhu0UdNbZMCs5VPARW3/96QYeQJ0yk0llwVzYbs=";
+      version = "4.8-stable";
+      hash = "sha256-32zBqh2rc65hv+lgeky82OnYMS8cJ5K8cjTCw7s7iJM=";
 
       src = pkgs.fetchurl {
         url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_linux.x86_64.zip";
@@ -104,13 +105,14 @@
           if token=$(gh auth token 2>/dev/null); then
             auth=(-H "Authorization: Bearer $token")
           fi
-          # Prereleases (dev/beta/rc); API order interleaves older stable/rc
-          # lines, so rank by version, then stage (dev < beta < rc), then number.
+          # Newest build of any stage; API order interleaves older release
+          # lines, so rank by version, then stage (dev < beta < rc < stable),
+          # then number.
           latest=$(curl -fsSL "''${auth[@]}" "https://api.github.com/repos/godotengine/godot-builds/releases?per_page=30" \
-            | jq -r '[.[].tag_name | capture("^(?<v>[0-9.]+)-(?<stage>dev|beta|rc)(?<n>[0-9]+)$")]
-                | max_by([(.v | split(".") | map(tonumber)), {dev: 0, beta: 1, rc: 2}[.stage], (.n | tonumber)])
+            | jq -r '[.[].tag_name | capture("^(?<v>[0-9.]+)-(?<stage>dev|beta|rc|stable)(?<n>[0-9]*)$")]
+                | max_by([(.v | split(".") | map(tonumber)), {dev: 0, beta: 1, rc: 2, stable: 3}[.stage], (.n | if . == "" then 0 else tonumber end)])
                 | "\(.v)-\(.stage)\(.n)"')
-          [ -n "$latest" ] && [ "$latest" != null ] || { echo "no prerelease found" >&2; exit 1; }
+          [ -n "$latest" ] && [ "$latest" != null ] || { echo "no release found" >&2; exit 1; }
           current=$(sed -n 's/^      version = "\(.*\)";/\1/p' "$file")
           if [ "$latest" = "$current" ]; then
             echo "godot already at $current"
