@@ -5,18 +5,16 @@
     let
       pname = "feedback";
 
-      # `nightly` is a rolling GitHub tag (same asset URL re-uploaded); the
-      # fixed tack pin locks a snapshot by hash. Bump with
-      # `tack update --accept feedback-nightly`.
+      # WORKAROUND(feedback-salvaged): frozen at the last nightly we fetched.
       version = "0.3.0-nightly";
 
-      src = "${inputs.feedback-nightly}";
-
-      appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
+      # Already-unpacked AppImage tree (native flake input, see flake.nix).
+      appimageContents = inputs.feedback-bin;
     in
     {
-      packages.feedback = pkgs.appimageTools.wrapType2 {
-        inherit pname version src;
+      packages.feedback = pkgs.appimageTools.wrapAppImage {
+        inherit pname version;
+        src = appimageContents;
 
         # appimageTools' default FHS env already covers Electron + audio/MIDI libs.
         extraPkgs =
@@ -58,7 +56,7 @@
             VST hosting and amp modeling.
           '';
           homepage = "https://got-feedback.org";
-          downloadPage = "https://github.com/got-feedback/feedBack-desktop/releases";
+          downloadPage = "https://github.com/got-feedback";
           license = lib.licenses.agpl3Only;
           mainProgram = pname;
           platforms = [ "x86_64-linux" ];
