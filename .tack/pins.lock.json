@@ -71,9 +71,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "0978ca4f86dabec5c4e3ab5d682ed38233aa807a",
-    "narHash": "sha256-T7+TUzJ6bV0zCsmWdywJunEP6xwalKz0DRXSHxG8kfY=",
-    "lastModified": 1797221963,
+    "rev": "8b109141a58928089ae87b7d12d454b48278865b",
+    "narHash": "sha256-g9UDm5vUyCRFa3/OqYjLE8gtJUCot78t8OQQvYlThjo=",
+    "lastModified": 1797240249,
     "public": true
   },
   "import-tree": {
@@ -122,9 +122,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "nvf",
-    "rev": "fc1f3024469d5e476c5f7662c93909d6af794e98",
-    "narHash": "sha256-K4VAJDNUGEFtqrarN0vYoBKJU9Fp058j7nW5qVMdzrY=",
-    "lastModified": 1797187981,
+    "rev": "d9a575fc2465ee278242cc1a426a9bddb46cd66c",
+    "narHash": "sha256-3Dmidua2s9TIK3s3KPqgClEgpk2yxJX/3nDbtM+xq3o=",
+    "lastModified": 1797273963,
     "public": true
   },
   "orca-slicer": {
@@ -191,9 +191,9 @@
     "type": "github",
     "owner": "BirdeeHub",
     "repo": "nix-wrapper-modules",
-    "rev": "7883c429e1e74337a9c7ff6b6faf417064b4b89e",
-    "narHash": "sha256-CDnqy7SmyAzZdzgSt9Bud0O9ISxVJtiyAtX33EpET0k=",
-    "lastModified": 1797199512,
+    "rev": "34433c435e5612dd8f1fdf1479cd8050950b4714",
+    "narHash": "sha256-RsXfeHvnVUZ9XQQvyZPno2/OpIA8uoZCo6k/rZ9YEd0=",
+    "lastModified": 1797282968,
     "public": true
   }
 }
