@@ -11,7 +11,7 @@
     "lanzaboote": "github:nix-community/lanzaboote",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nvf": "github:NotAShelf/nvf",
-    "orca-slicer": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage",
+    "orca-slicer": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
     "septabee": "github:Ap6661/septabee-flake",
     "tack": "github:manic-systems/tack",
     "tobiifree": "github:Aetherall/tobiifree",
@@ -31,9 +31,9 @@
     "type": "github",
     "owner": "polygon",
     "repo": "audio.nix",
-    "rev": "a991928c4ba2b5db18a94118e3eff6704da7410f",
-    "narHash": "sha256-tRgaa0t84QA+am24NPJqiR3/zhVQk6xv0l1uf4s9D6g=",
-    "lastModified": 1797797508,
+    "rev": "bccd94ebd0e122b9c5fb2b61e2c3c595fdfa09f6",
+    "narHash": "sha256-Zu5lw0kDd/CLc6pvNC7Tn/hAy3zIVnx7qo75F6NH4r8=",
+    "lastModified": 1797798805,
     "public": true
   },
   "evo-control": {
@@ -71,9 +71,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "6ce93f9040430d1260190dc22068d405b67e571d",
-    "narHash": "sha256-6pPnl56pXX/2mE8u8ors0Hu7eiaR4cnGfuQQxwAsobE=",
-    "lastModified": 1797795916,
+    "rev": "fd4591dd71f22f30e8fa14ccfeb220078ce61560",
+    "narHash": "sha256-TlE/u6HIq6il4XBboyKggyDCaPbNnzeorvoHK1zjlRo=",
+    "lastModified": 1797811571,
     "public": true
   },
   "import-tree": {
@@ -129,8 +129,8 @@
   },
   "orca-slicer": {
     "type": "fixed",
-    "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage",
-    "sha256": "sha256-IvqIiE3sP9vSnpDLqZEvz/b7V6YLG9wabBicYaawqHA=",
+    "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
+    "sha256": "sha256-rqhsVzkEDOwGSp45tg7TrC6qnolV0vWnKi3AIcuR9ZQ=",
     "unpack": "file"
   },
   "rust-analyzer": {
@@ -145,9 +145,9 @@
     "type": "github",
     "owner": "oxalica",
     "repo": "rust-overlay",
-    "rev": "19e0e6c951a7a8a7d3232c64e58d26b89df44c60",
-    "narHash": "sha256-0psEeQjs1g9oWQ6eVVGlCom+X3/uHyr6jSMyHVU57u8=",
-    "lastModified": 1793870170
+    "rev": "61811966f23788444354669db4eaaa843e5a45fb",
+    "narHash": "sha256-7OztTGEjvu6ZBxzPvShvTuGO+hN85R8HHRMrDNWEkFQ=",
+    "lastModified": 1797752985
   },
   "septabee": {
     "type": "github",
