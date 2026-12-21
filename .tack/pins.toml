@@ -96,7 +96,7 @@ url = "github:Ap6661/septabee-flake"
 # Bump by editing the version in the URL (and in modules/packages/orca-slicer.nix),
 # then `tack update orca-slicer`.
 [inputs.orca-slicer]
-url    = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage"
+url    = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage"
 type   = "fixed"
 unpack = "file"
 
