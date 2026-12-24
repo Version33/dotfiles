@@ -110,7 +110,9 @@ search PACKAGE:
 dev:
     nix develop
 
-# --- homeserver (built here, pushed with deploy-rs; `deploy` is in the dev shell) ---
+# --- homeserver (built here, pushed with deploy-rs, which comes from the dev shell) ---
+
+deploy_cmd := "nix develop --command deploy .#homeserver"
 
 # Build the server's system without deploying
 server-build:
@@ -118,19 +120,19 @@ server-build:
 
 # Deploy to the server (push closure, activate with magic rollback)
 deploy:
-    deploy .#homeserver
+    {{ deploy_cmd }}
 
 # Push and evaluate the activation on the server without switching to it
 deploy-dry:
-    deploy .#homeserver --dry-activate
+    {{ deploy_cmd }} --dry-activate
 
 # Deploy, but only make the config active from the next boot
 deploy-boot:
-    deploy .#homeserver --boot
+    {{ deploy_cmd }} --boot
 
 # Deploy prompting for the sudo password; needed before the NOPASSWD rule is live
 deploy-interactive:
-    deploy .#homeserver --interactive-sudo true
+    {{ deploy_cmd }} --interactive-sudo true
 
 # Roll the server back to its previous system generation
 server-rollback:
