@@ -1,6 +1,7 @@
+{ self, ... }:
 {
   flake.modules.nixos.users-common =
-    { self, pkgs, ... }:
+    { pkgs, ... }:
     let
       inherit (pkgs.stdenv.hostPlatform) system;
     in

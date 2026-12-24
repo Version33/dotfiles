@@ -13,7 +13,7 @@
 
   # System: auto-imported via flake.modules.nixos
   flake.modules.nixos.neovim =
-    { self, pkgs, ... }:
+    { pkgs, ... }:
     {
       environment.systemPackages = [
         self.packages.${pkgs.stdenv.hostPlatform.system}.neovim

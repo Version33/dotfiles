@@ -1,7 +1,7 @@
+{ inputs, ... }:
 {
   flake.modules.nixos.tobiifree =
     {
-      inputs,
       pkgs,
       config,
       lib,

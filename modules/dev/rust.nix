@@ -1,3 +1,4 @@
+{ self, ... }:
 {
   perSystem =
     { pkgs, inputs', ... }:
@@ -329,11 +330,7 @@
     };
 
   flake.modules.nixos.dev-rust =
-    {
-      pkgs,
-      self,
-      ...
-    }:
+    { pkgs, ... }:
     let
       inherit (pkgs.stdenv.hostPlatform) system;
     in

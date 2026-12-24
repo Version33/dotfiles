@@ -1,7 +1,7 @@
+{ self, ... }:
 {
   flake.modules.nixos.users-desktop =
     {
-      self,
       pkgs,
       lib,
       ...
