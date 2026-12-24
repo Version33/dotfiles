@@ -5,8 +5,8 @@
       # Tracks the newest upstream build (prereleases included), which nixpkgs
       # lags behind; use the official binary.
       # Bump with `nix run .#update` (or `just update`).
-      version = "4.8-stable";
-      hash = "sha256-32zBqh2rc65hv+lgeky82OnYMS8cJ5K8cjTCw7s7iJM=";
+      version = "4.9-dev1";
+      hash = "sha256-Ru1h1DKVEccP+2ZQv3a5+IztWRU0ItG153vBUtqlEB0=";
 
       src = pkgs.fetchurl {
         url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_linux.x86_64.zip";
