@@ -4,24 +4,15 @@ Every site in `modules/` that papers over something broken or missing upstream
 carries a one-line `# WORKAROUND(<id>)` comment pointing here. Audit with
 `grep -rn 'WORKAROUND(' modules`. Last full check: 2026-11-12.
 
-## Waiting on nixos-unstable to catch up with nixpkgs master
+## Cargo hook forcing system libraries
 
 nixpkgs' cargo setup hook now forces system libraries for several `*-sys`
 crates (`ZSTD_SYS_USE_PKG_CONFIG`, `LIBSQLITE3_SYS_USE_PKG_CONFIG`,
 `RUSTONIG_SYSTEM_LIBONIG`, `AWS_LC_SYS_USE_SYSTEM`, sentinel
 `JEMALLOC_OVERRIDE`). Packages that don't list the library in `buildInputs`
-fail at build time. Master has already fixed the nixpkgs ones; the locked
-`nixos-unstable` rev hasn't. All of these become harmless no-ops (duplicate
-`buildInputs` entries) once fixed, so removing them is cleanup, not urgency.
-
-### rust-syslibs — `modules/dev/rust.nix`
-Adds `zstd` to `dioxus-cli`.
-**Remove when** the locked nixpkgs' `pkgs/by-name/di/dioxus-cli/package.nix`
-lists `zstd` (master already does, 2026-11-12).
-
-### deadlock-awslc — `modules/users/packages.nix`
-Adds `aws-lc`.
-**Remove when** `pkgs/by-name/de/deadlock-mod-manager/package.nix` lists it.
+fail at build time. nixpkgs has fixed its own packages; out-of-tree ones
+remain. The override becomes a harmless no-op (duplicate `buildInputs`
+entries) once fixed, so removing it is cleanup, not urgency.
 
 ### freenet-syslibs — `modules/services/freenet.nix`
 freenet-core's own `package.nix` lacks `pkg-config`, `zstd` and jemalloc.
@@ -31,13 +22,6 @@ Uses `rust-jemalloc-sys-unprefixed` because the workspace enables
 `tack update freenet`). Not fixed upstream as of 2026-11-12.
 
 ## Waiting on nixpkgs
-
-### xanmod-128bit-patch — `modules/boot/linux-kernel.nix`
-`pkgs/top-level/linux-kernels.nix` applies `kernelPatches.tools_128bit_types`
-unconditionally to every xanmod/zen variant; the patch landed in Linux 7.3 so
-it fails to apply. We filter it out by name.
-**Remove when** nixpkgs gates or drops the patch (the filter is a no-op after
-that — check `linux-kernels.nix`).
 
 ### libratbag-g502xplus / piper-g502xplus — `modules/hardware/mouse.nix`
 libratbag 0.18 and piper 0.8 lack G502 X Plus support (libratbag PRs #1693,

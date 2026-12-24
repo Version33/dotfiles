@@ -353,10 +353,7 @@
         # Watch runner for the strict lints — `bacon`, `bacon nextest`
         bacon
 
-        # WORKAROUND(rust-syslibs): cargo hook forces system zstd; locked nixpkgs lacks buildInputs — see WORKAROUNDS.md
-        (dioxus-cli.overrideAttrs (old: {
-          buildInputs = (old.buildInputs or [ ]) ++ [ zstd ];
-        })) # Dioxus (Rust UI framework)
+        dioxus-cli # Dioxus (Rust UI framework)
 
         # Task runner
         cargo-make
