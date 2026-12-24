@@ -2,7 +2,7 @@
 
 Every site in `modules/` that papers over something broken or missing upstream
 carries a one-line `# WORKAROUND(<id>)` comment pointing here. Audit with
-`grep -rn 'WORKAROUND(' modules flake.nix`. Last full check: 2026-12-24.
+`grep -rn 'WORKAROUND(' modules`. Last full check: 2026-12-24.
 
 ## Cargo hook forcing system libraries
 
@@ -42,8 +42,13 @@ config. We `mkForce` `/etc/lact/config.yaml` to a sed-unquoted copy.
 niri/DMS exits. Each FHS/AppImage wrapper is built with `dieWithParent =
 false`; osu needs an `appimageTools` override because nixpkgs `osu-lazer-bin`
 doesn't expose the flag, Steam a `buildFHSEnv` override.
-**Remove when** the launcher keeps its child's parent alive (e.g. spawns via
-`systemd-run --user`), or per-package once nixpkgs exposes the flag.
+**Remove when** the launcher keeps its child's parent alive, or per-package
+once nixpkgs exposes the flag.
+Investigated 2026-12-24: a `systemd-run --user` *service* parent fixes it, but
+DMS forces `DMS_DEFAULT_LAUNCH_PREFIX=systemd-run --user --scope` (a scope
+keeps the dying helper as parent) and only its GUI-owned `launchPrefix`
+setting overrides that; niri's own `spawn` kills these apps too. The
+per-package overrides are declarative and cover every launch path, so they stay.
 
 ## Waiting on project upstreams
 
@@ -84,13 +89,6 @@ Steam's bundled `libaudio.so`. A user oneshot restarts WirePlumber when it
 sees that state.
 **Remove when** the unit has logged no restart for a few weeks
 (`journalctl --user -u wireplumber-reprobe`).
-
-### tack-inputs-prime — `flake.nix`
-flake-parts builds `inputs'` from `self.inputs`, which Nix fills only with
-native flake inputs, so tack pins are missing. We overlay `self` with
-`inputs`. Used by `dev/shell.nix`, `dev/rust.nix`, `packages/update.nix`.
-**Remove when** those three use `inputs.<name>.packages.${system}` instead, or
-tack/flake-parts offer a supported hook.
 
 ### rtl8126-forced-slave — `modules/network/networking.nix`
 On the 5 Gbps link to the BGW320-505 (fw 6.40.4) the RTL8126 (r8169) corrupts

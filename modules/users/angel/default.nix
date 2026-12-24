@@ -18,8 +18,15 @@
         ];
         packages = with self.packages.${system}; [
           git-angel
-          ssh-angel
         ];
       };
+
+      programs.ssh.extraConfig = ''
+        Match localuser angel
+          AddKeysToAgent yes
+        Match localuser angel originalhost github.com
+          User git
+          IdentityFile ~/.ssh/github.com-angel
+      '';
     };
 }

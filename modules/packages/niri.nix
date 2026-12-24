@@ -23,10 +23,6 @@
         inherit pkgs;
         package = niri-patched;
         settings = {
-          environment = {
-            XCURSOR_PATH = "${pkgs.catppuccin-cursors.mochaDark}/share/icons";
-          };
-
           xwayland-satellite.path = lib.getExe xwayland-satellite-patched;
 
           # Wait for Tidal's window before GoofCord so Tidal ends up on the left.
