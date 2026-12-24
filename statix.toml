@@ -1,0 +1,6 @@
+# Generated files: tack's vendored resolver and nixos-generate-config output.
+ignore = [
+  ".tack",
+  "hardware-configuration.nix",
+  "modules/hosts/homeserver/_hardware.nix",
+]
