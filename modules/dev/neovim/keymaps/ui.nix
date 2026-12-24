@@ -1,161 +1,65 @@
+let
+  inherit (import ./_bind.nix) bindLua;
+in
 {
   flake.modules.neovim.keymaps-ui = {
     config.vim.keymaps = [
       # ── Which-key meta ────────────────────────────────────────────────
-      {
-        key = "<leader>?";
-        mode = "n";
-        lua = true;
-        action = "function() require('which-key').show({ global=false }) end";
-        silent = true;
-        desc = "Buffer Keymaps (which-key)";
-      }
-      {
-        key = "<c-w><space>";
-        mode = "n";
-        lua = true;
-        action = "function() require('which-key').show({ keys='<c-w>', loop=true }) end";
-        silent = true;
-        desc = "Window Hydra Mode (which-key)";
-      }
+      (bindLua "n" "<leader>?" "function() require('which-key').show({ global=false }) end"
+        "Buffer Keymaps (which-key)"
+      )
+      (bindLua "n" "<c-w><space>" "function() require('which-key').show({ keys='<c-w>', loop=true }) end"
+        "Window Hydra Mode (which-key)"
+      )
 
       # ── Noice ─────────────────────────────────────────────────────────
-      {
-        key = "<leader>snl";
-        mode = "n";
-        lua = true;
-        action = "function() require('noice').cmd('last') end";
-        silent = true;
-        desc = "Noice Last Message";
-      }
-      {
-        key = "<leader>snh";
-        mode = "n";
-        lua = true;
-        action = "function() require('noice').cmd('history') end";
-        silent = true;
-        desc = "Noice History";
-      }
-      {
-        key = "<leader>sna";
-        mode = "n";
-        lua = true;
-        action = "function() require('noice').cmd('all') end";
-        silent = true;
-        desc = "Noice All";
-      }
-      {
-        key = "<leader>snd";
-        mode = "n";
-        lua = true;
-        action = "function() require('noice').cmd('dismiss') end";
-        silent = true;
-        desc = "Dismiss All Notifications";
-      }
-      {
-        key = "<S-Enter>";
-        mode = "c";
-        lua = true;
-        action = "function() require('noice').redirect(vim.fn.getcmdline()) end";
-        silent = true;
-        desc = "Redirect Cmdline";
-      }
-      {
-        key = "<c-f>";
-        mode = [
-          "i"
-          "n"
-          "s"
-        ];
-        lua = true;
-        expr = true;
-        action = "function() if not require('noice.lsp').scroll(4)  then return '<c-f>' end end";
-        silent = true;
-        desc = "Scroll Forward";
-      }
-      {
-        key = "<c-b>";
-        mode = [
-          "i"
-          "n"
-          "s"
-        ];
-        lua = true;
-        expr = true;
-        action = "function() if not require('noice.lsp').scroll(-4) then return '<c-b>' end end";
-        silent = true;
-        desc = "Scroll Backward";
-      }
+      (bindLua "n" "<leader>snl" "function() require('noice').cmd('last') end" "Noice Last Message")
+      (bindLua "n" "<leader>snh" "function() require('noice').cmd('history') end" "Noice History")
+      (bindLua "n" "<leader>sna" "function() require('noice').cmd('all') end" "Noice All")
+      (bindLua "n" "<leader>snd" "function() require('noice').cmd('dismiss') end"
+        "Dismiss All Notifications"
+      )
+      (bindLua "c" "<S-Enter>" "function() require('noice').redirect(vim.fn.getcmdline()) end"
+        "Redirect Cmdline"
+      )
+      (
+        bindLua [ "i" "n" "s" ] "<c-f>"
+          "function() if not require('noice.lsp').scroll(4)  then return '<c-f>' end end"
+          "Scroll Forward"
+        // {
+          expr = true;
+        }
+      )
+      (
+        bindLua [ "i" "n" "s" ] "<c-b>"
+          "function() if not require('noice.lsp').scroll(-4) then return '<c-b>' end end"
+          "Scroll Backward"
+        // {
+          expr = true;
+        }
+      )
 
       # ── Notifications ─────────────────────────────────────────────────
-      {
-        key = "<leader>n";
-        mode = "n";
-        lua = true;
-        action = "function() Snacks.notifier.show_history() end";
-        silent = true;
-        desc = "Notification History";
-      }
-      {
-        key = "<leader>un";
-        mode = "n";
-        lua = true;
-        action = "function() Snacks.notifier.hide() end";
-        silent = true;
-        desc = "Dismiss All Notifications";
-      }
+      (bindLua "n" "<leader>n" "function() Snacks.notifier.show_history() end" "Notification History")
+      (bindLua "n" "<leader>un" "function() Snacks.notifier.hide() end" "Dismiss All Notifications")
 
       # ── UI inspect ────────────────────────────────────────────────────
-      {
-        key = "<leader>ui";
-        mode = "n";
-        lua = true;
-        action = "function() vim.show_pos() end";
-        silent = true;
-        desc = "Inspect Pos";
-      }
-      {
-        key = "<leader>uI";
-        mode = "n";
-        lua = true;
-        action = "function() vim.treesitter.inspect_tree(); vim.api.nvim_input('I') end";
-        silent = true;
-        desc = "Inspect Tree";
-      }
+      (bindLua "n" "<leader>ui" "function() vim.show_pos() end" "Inspect Pos")
+      (bindLua "n" "<leader>uI" "function() vim.treesitter.inspect_tree(); vim.api.nvim_input('I') end"
+        "Inspect Tree"
+      )
 
       # ── Snacks Explorer ───────────────────────────────────────────────
-      {
-        key = "<leader>fe";
-        mode = "n";
-        lua = true;
-        action = "function() Snacks.explorer({ cwd = Snacks.git.get_root() or vim.fn.getcwd() }) end";
-        silent = true;
-        desc = "Explorer Snacks (root dir)";
-      }
-      {
-        key = "<leader>fE";
-        mode = "n";
-        lua = true;
-        action = "function() Snacks.explorer() end";
-        silent = true;
-        desc = "Explorer Snacks (cwd)";
-      }
-      {
-        key = "<leader>e";
-        mode = "n";
-        lua = true;
-        action = "function() Snacks.explorer({ cwd = Snacks.git.get_root() or vim.fn.getcwd() }) end";
-        silent = true;
-        desc = "Explorer Snacks (root dir)";
-      }
-      {
-        key = "<leader>E";
-        mode = "n";
-        lua = true;
-        action = "function() Snacks.explorer() end";
-        silent = true;
-        desc = "Explorer Snacks (cwd)";
-      }
+      (bindLua "n" "<leader>fe"
+        "function() Snacks.explorer({ cwd = Snacks.git.get_root() or vim.fn.getcwd() }) end"
+        "Explorer Snacks (root dir)"
+      )
+      (bindLua "n" "<leader>fE" "function() Snacks.explorer() end" "Explorer Snacks (cwd)")
+      (bindLua "n" "<leader>e"
+        "function() Snacks.explorer({ cwd = Snacks.git.get_root() or vim.fn.getcwd() }) end"
+        "Explorer Snacks (root dir)"
+      )
+      (bindLua "n" "<leader>E" "function() Snacks.explorer() end" "Explorer Snacks (cwd)")
     ];
   };
 }
