@@ -77,10 +77,10 @@
         seedNiriInclude
       ];
 
-      environment.etc."xdg/niri/config.kdl".source = "${self.packages.${system}.niri}/niri-config.kdl";
-
-      environment.etc."xdg/DankMaterialShell/themes/catppuccin/theme.json".source = catppuccinTheme;
-
-      environment.etc."xdg/quickshell/dms-plugins/calculator".source = calculatorPlugin;
+      environment.etc = {
+        "xdg/niri/config.kdl".source = "${self.packages.${system}.niri}/niri-config.kdl";
+        "xdg/DankMaterialShell/themes/catppuccin/theme.json".source = catppuccinTheme;
+        "xdg/quickshell/dms-plugins/calculator".source = calculatorPlugin;
+      };
     };
 }

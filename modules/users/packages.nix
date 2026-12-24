@@ -119,7 +119,6 @@
           qt6.qtwayland
           xdg-utils
           playerctl # MPRIS media player control
-          psi-notify # resource-saturation alerts (unit enabled in services/services.nix)
           grim # screenshot capture
           slurp # region select
           swappy # screenshot annotation

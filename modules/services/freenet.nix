@@ -2,7 +2,7 @@
 {
   # Local peer; UI (e.g. River) at http://127.0.0.1:7509/.
   # Alpha network churns fast — old peers stop working. Binary is pinned;
-  # run `nix flake update freenet` periodically (exits 42 to request this).
+  # run `tack update freenet` periodically (exits 42 to request this).
   flake.modules.nixos.freenet =
     { pkgs, ... }:
     let

@@ -89,19 +89,9 @@
               alias g "git"
               alias lg "lazygit"
               alias conf "z ~/.config"
-              alias nixos "z /etc/nixos"
-              alias nswitch "sudo nixos-rebuild switch --flake /etc/nixos#k0or"
+              alias nixos "z ~/nixos"
               alias reboot-windows "systemctl reboot --boot-loader-entry=auto-windows"
               alias nsgc "sudo nix-store --gc"
-              alias ngc "sudo nix-collect-garbage -d"
-              alias ngc7 "sudo nix-collect-garbage --delete-older-than 7d"
-              alias ngc14 "sudo nix-collect-garbage --delete-older-than 14d"
-
-              function format-nix
-                for f in *.nix
-                  nixfmt $f
-                end
-              end
 
               function reboot-to-windows
                 set -l id (sudo efibootmgr | string match -rg '^Boot([0-9A-Fa-f]{4})\*?\s+Windows Boot Manager')[1]

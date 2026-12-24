@@ -4,13 +4,7 @@
     { pkgs, ... }:
     {
       # Fonts
-      fonts.packages = with pkgs; [
-        # jetbrains-mono
-        # nerd-fonts._0xproto
-        nerd-fonts.jetbrains-mono
-        # nerd-font-patcher
-        # noto-fonts-monochrome-emoji
-      ];
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
       # Set default fonts
       fonts.fontconfig.defaultFonts = {
