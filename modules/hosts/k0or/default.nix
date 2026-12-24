@@ -8,6 +8,17 @@
     ++ (with config.flake.modules.nixos; [
       # Aggregates (modules/<name>/default.nix)
       base
+
+      # Rest of modules/base
+      nh
+      bootloader
+      kernel
+      dns
+      open-ssh
+      security
+      services
+      fish
+      cli-tools
       desktop
       audio
       gaming
@@ -43,5 +54,8 @@
   flake.modules.nixos.k0or = {
     networking.hostName = "k0or";
     system.stateVersion = "25.05";
+
+    # Concurrent derivations; each still gets all 32 threads (cores = 0).
+    nix.settings.max-jobs = 8;
   };
 }
