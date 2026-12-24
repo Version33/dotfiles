@@ -18,17 +18,15 @@
         shell_integration = "enabled";
       };
 
-      kittyKeyValueFormat = pkgs.formats.keyValue {
+      toKittyConf = lib.generators.toKeyValue {
         listsAsDuplicateKeys = true;
         mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
       };
 
-      baseConfig = kittyKeyValueFormat.generate "kitty.conf" settings;
-
       configFile = pkgs.writeText "kitty.conf" ''
-        ${builtins.readFile baseConfig}
+        ${toKittyConf settings}
         include ${
-          builtins.fetchurl {
+          pkgs.fetchurl {
             url = "https://raw.githubusercontent.com/catppuccin/kitty/43098316202b84d6a71f71aaf8360f102f4d3f1a/themes/mocha.conf";
             sha256 = "1kgr1vi9n083w3xw8ndwqkh03w74ma0ajg5m6pzy9fj2smycjski";
           }

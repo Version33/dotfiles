@@ -90,16 +90,6 @@ type = "fetch"
 [inputs.septabee]
 url = "github:Ap6661/septabee-flake"
 
-# --- AppImages ---
-
-# OrcaSlicer AppImage, pinned to a tagged release (Bambu H2C support).
-# Bump by editing the version in the URL (and in modules/packages/orca-slicer.nix),
-# then `tack update orca-slicer`.
-[inputs.orca-slicer]
-url    = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage"
-type   = "fixed"
-unpack = "file"
-
 [inputs.instantcli]
 url = "github:instantOS/instantCLI"
 type = "fetch"

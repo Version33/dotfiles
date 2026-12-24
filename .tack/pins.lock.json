@@ -11,7 +11,6 @@
     "lanzaboote": "github:nix-community/lanzaboote",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nvf": "github:NotAShelf/nvf",
-    "orca-slicer": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
     "septabee": "github:Ap6661/septabee-flake",
     "tack": "github:manic-systems/tack",
     "tobiifree": "github:Aetherall/tobiifree",
@@ -126,12 +125,6 @@
     "narHash": "sha256-FLakDeFqDwIC3eVns09p7IZgRsb3RhBaRRDr1aXnC/s=",
     "lastModified": 1797563930,
     "public": true
-  },
-  "orca-slicer": {
-    "type": "fixed",
-    "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage",
-    "sha256": "sha256-rqhsVzkEDOwGSp45tg7TrC6qnolV0vWnKi3AIcuR9ZQ=",
-    "unpack": "file"
   },
   "rust-analyzer": {
     "type": "github",

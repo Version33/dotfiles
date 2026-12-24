@@ -8,7 +8,7 @@
     { pkgs, ... }:
     let
       # Catppuccin palettes for delta; defines the `catppuccin-mocha` feature.
-      deltaTheme = builtins.fetchurl {
+      deltaTheme = pkgs.fetchurl {
         url = "https://raw.githubusercontent.com/catppuccin/delta/011516f5d14f66b771b3e716f29c77231e008c74/catppuccin.gitconfig";
         sha256 = "0mdlccyzjzlidiwilbd1fi233v5bmfi1cldj32vnfdqydgd0ln7h";
       };

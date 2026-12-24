@@ -24,7 +24,7 @@
           proton-drive
           feedback # frozen local snapshot, upstream gone; see WORKAROUNDS.md (feedback-salvaged)
           godot
-          orca-slicer # pinned release AppImage; bump URL in .tack/pins.toml then `tack update orca-slicer`
+          orca-slicer # pinned release AppImage; bump version + hash in modules/packages/orca-slicer.nix
           hueforge # proprietary; bump via new AppImage + version in modules/packages/hueforge.nix
           osu-lazer-bin # override disables bwrap --die-with-parent so DMS can launch it
         ])

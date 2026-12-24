@@ -1,14 +1,16 @@
-{ inputs, ... }:
 {
   perSystem =
     { pkgs, ... }:
     let
       # Tagged release AppImage (first release with Bambu H2C/A2L support).
-      # Bump: edit the URL in .tack/pins.toml, then `tack update orca-slicer`.
+      # Bump: change version, then set hash from the build's mismatch error.
       version = "2.5.4";
 
       pname = "orca-slicer";
-      src = "${inputs.orca-slicer}";
+      src = pkgs.fetchurl {
+        url = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v${version}/OrcaSlicer_Linux_AppImage_Ubuntu2404_V${version}.AppImage";
+        hash = "sha256-rqhsVzkEDOwGSp45tg7TrC6qnolV0vWnKi3AIcuR9ZQ=";
+      };
 
       contents = pkgs.appimageTools.extract { inherit pname version src; };
     in
