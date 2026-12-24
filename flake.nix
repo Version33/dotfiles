@@ -31,13 +31,9 @@
     }:
     let
       inputs = import ./.tack // {
-        inherit hueforge-bin feedback-bin;
-        # WORKAROUND(tack-inputs-prime): see WORKAROUNDS.md
-        # flake-parts builds `inputs'` from `self.inputs`, which Nix only fills
-        # with native inputs.
-        self = self // {
-          inherit inputs;
-        };
+        # `self.inputs` holds only these native inputs, so flake-parts'
+        # `inputs'` can't see tack pins; modules use `inputs.<pin>` instead.
+        inherit self hueforge-bin feedback-bin;
       };
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

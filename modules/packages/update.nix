@@ -1,10 +1,11 @@
+{ inputs, ... }:
 {
   # `tack update` has no hook mechanism
   perSystem =
     {
       pkgs,
       self',
-      inputs',
+      system,
       ...
     }:
     {
@@ -12,7 +13,7 @@
         name = "update";
         runtimeInputs = [
           pkgs.nix
-          inputs'.tack.packages.tack
+          inputs.tack.packages.${system}.tack
         ];
         text = ''
           if token=$(gh auth token 2>/dev/null); then

@@ -1,7 +1,7 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   perSystem =
-    { pkgs, inputs', ... }:
+    { pkgs, system, ... }:
     let
       lintsToml = pkgs.writeText "lints.toml" ''
         [lints.clippy]
@@ -312,7 +312,7 @@
         # Shared with neovim's rust-analyzer so the editor can't drift off the compiler.
         rust-toolchain =
           let
-            fenix = inputs'.fenix.packages;
+            fenix = inputs.fenix.packages.${system};
           in
           fenix.combine [
             # `latest`, not `complete`: the only nightly profile fenix also builds for

@@ -28,7 +28,6 @@
         sessionVariables = {
           XCURSOR_THEME = "catppuccin-mocha-dark-cursors";
           XCURSOR_SIZE = "24";
-          XCURSOR_PATH = lib.mkForce "${pkgs.catppuccin-cursors.mochaDark}/share/icons:~/.icons:~/.local/share/icons";
           GTK_THEME = "adw-gtk3-dark";
           NIXOS_OZONE_WL = "1";
         };
