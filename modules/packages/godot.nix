@@ -4,7 +4,7 @@
     let
       # Tracks the newest upstream build (prereleases included), which nixpkgs
       # lags behind; use the official binary.
-      # Bump with `nix run .#godot-dev-update`.
+      # Bump with `nix run .#update` (or `just update`).
       version = "4.8-stable";
       hash = "sha256-32zBqh2rc65hv+lgeky82OnYMS8cJ5K8cjTCw7s7iJM=";
 
