@@ -1,33 +1,33 @@
 {
 
   flake.modules.nixos.homeserver = { pkgs, ... }: {
-    # Neovim configuration
-    programs.neovim = {
-      enable = true;
-      defaultEditor = true;
-      viAlias = true;
-      vimAlias = true;
-    };
+    programs = {
+      neovim = {
+        enable = true;
+        defaultEditor = true;
+        viAlias = true;
+        vimAlias = true;
+      };
 
-    # Terminal multiplexer
-    programs.tmux = {
-      enable = true;
-      clock24 = true;
-    };
+      # Terminal multiplexer
+      tmux = {
+        enable = true;
+        clock24 = true;
+      };
 
-    # Git configuration
-    programs.git.enable = true;
+      git.enable = true;
 
-    # System monitoring
-    programs.htop.enable = true;
-    # iotop-c: the Python iotop is a script, which the setuid-wrapper
-    # integrity check (ensure-wrapper-integrity) rejects as non-ELF.
-    programs.iotop = {
-      enable = true;
-      package = pkgs.iotop-c;
+      # System monitoring
+      htop.enable = true;
+      # iotop-c: the Python iotop is a script, which the setuid-wrapper
+      # integrity check (ensure-wrapper-integrity) rejects as non-ELF.
+      iotop = {
+        enable = true;
+        package = pkgs.iotop-c;
+      };
+      iftop.enable = true;
+      mtr.enable = true; # Network diagnostic tool
     };
-    programs.iftop.enable = true;
-    programs.mtr.enable = true; # Network diagnostic tool
   };
 
 }

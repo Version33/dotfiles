@@ -1,24 +1,24 @@
 {
 
   flake.modules.nixos.homeserver = _: {
-    # Hostname
-    networking.hostName = "homeserver";
+    networking = {
+      hostName = "homeserver";
 
-    # systemd-networkd itself comes from `base`
-    networking.useDHCP = false;
+      # systemd-networkd itself comes from `base`
+      useDHCP = false;
 
-    # Enable nftables firewall
-    networking.nftables.enable = true;
+      # Enable nftables firewall
+      nftables.enable = true;
 
-    # Firewall configuration
-    networking.firewall = {
-      enable = true;
-      # SSH and Caddy web server ports
-      allowedTCPPorts = [
-        22
-        80
-        443
-      ];
+      firewall = {
+        enable = true;
+        # SSH and Caddy web server ports
+        allowedTCPPorts = [
+          22
+          80
+          443
+        ];
+      };
     };
 
     # Network configuration for main interface
