@@ -28,6 +28,7 @@
         };
       };
 
+      # WORKAROUND(wireplumber-reprobe): cards sometimes probe with no profiles — see WORKAROUNDS.md
       # WirePlumber can finish ALSA probing with a card reporting zero profiles;
       # pipewire-pulse then exposes a NULL active profile, which crashes Steam's
       # bundled libaudio.so on launch. Restarting wireplumber re-probes correctly.

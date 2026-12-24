@@ -10,8 +10,7 @@
           "flakes"
         ];
 
-        # Performance & Storage Optimization
-        auto-optimise-store = true; # Deduplicate identical files via hard links
+        # Performance (store deduplication runs nightly, see `optimise` below)
         max-jobs = 8; # Concurrent derivations; cores = 0 still gives each all 32 threads
         cores = 0; # Use all cores per build job (0 = all available)
 

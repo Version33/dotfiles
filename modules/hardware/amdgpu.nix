@@ -52,6 +52,7 @@
         };
       };
 
+      # WORKAROUND(lact-yaml-int-keys): nixpkgs module quotes integer map keys — see WORKAROUNDS.md
       # LACT reads the fan curve as a map with integer keys, but Nix attribute
       # names are strings and get quoted in the generated YAML, which makes the
       # daemon refuse the whole config. Unquote integer keys.
