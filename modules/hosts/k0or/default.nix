@@ -37,7 +37,6 @@
       bluetooth
       wireless
       usb
-      fido2
       keyboard
       mouse
       tablet

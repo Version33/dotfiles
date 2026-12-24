@@ -93,18 +93,7 @@
               alias lg "lazygit"
               alias conf "z ~/.config"
               alias nixos "z ~/nixos"
-              alias reboot-windows "systemctl reboot --boot-loader-entry=auto-windows"
               alias nsgc "sudo nix-store --gc"
-
-              function reboot-to-windows
-                set -l id (sudo efibootmgr | string match -rg '^Boot([0-9A-Fa-f]{4})\*?\s+Windows Boot Manager')[1]
-                if test -z "$id"
-                  echo "reboot-to-windows: no \"Windows Boot Manager\" entry found in efibootmgr output" >&2
-                  return 1
-                end
-                sudo efibootmgr --bootnext $id
-                sudo systemctl reboot
-              end
             end
           '';
     in
