@@ -72,10 +72,13 @@
               ${lib.getExe atuin} init fish --disable-up-arrow | source
 
               # `spf` — superfile, cd'ing to the dir it was left in on quit.
+              # superfile (cd_on_quit) writes `cd '<dir>'` to its lastdir file.
               function spf
-                set -l dir (command superfile --print-last-dir $argv)
-                if test -n "$dir" -a -d "$dir"
-                  cd "$dir"
+                command superfile $argv
+                set -l lastdir (set -q XDG_STATE_HOME; and echo $XDG_STATE_HOME; or echo ~/.local/state)/superfile/lastdir
+                if test -f $lastdir
+                  source $lastdir
+                  rm -f $lastdir
                 end
               end
 

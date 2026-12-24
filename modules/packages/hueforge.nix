@@ -19,6 +19,7 @@
       packages.hueforge = pkgs.appimageTools.wrapType2 {
         inherit pname version src;
 
+        # WORKAROUND(fhs-diewithparent): see WORKAROUNDS.md
         # bwrap defaults to --die-with-parent, killing the app when the launcher's
         # short-lived spawn helper exits (niri/DMS).
         dieWithParent = false;

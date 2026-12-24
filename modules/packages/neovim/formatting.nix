@@ -39,12 +39,16 @@
         };
       };
 
-      # ruff/gofmt/nixfmt binaries so conform's declared formatters actually
-      # resolve — nvf's extraPackages puts them on the wrapped nvim's PATH.
+      # Binaries so conform's declared formatters actually resolve — nvf's
+      # extraPackages puts them on the wrapped nvim's PATH. rustfmt comes from
+      # the system rust toolchain.
       config.vim.extraPackages = [
         pkgs.ruff
         pkgs.go
         pkgs.nixfmt
+        pkgs.stylua
+        pkgs.shfmt
+        pkgs.prettier
         pkgs.gdtoolkit_4 # gdformat + gdlint for GDScript
       ];
     };

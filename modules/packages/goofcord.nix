@@ -2,8 +2,10 @@
   perSystem =
     { pkgs, ... }:
     let
+      # WORKAROUND(goofcord-agc-volume): repack app.asar to disable a Chromium feature — see WORKAROUNDS.md
       # Chromium's WebRtcAllowInputVolumeAdjustment feature lets the WebRTC AGC
-      # write the *system* source volume. Disable that.
+      # write the *system* source volume. Disable it by appending to the
+      # list of features GoofCord already disables (matched verbatim below).
       goofcordDisabledFeatures = ''"MediaSessionService","HardwareMediaKeyHandling"'';
     in
     {

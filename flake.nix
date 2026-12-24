@@ -32,6 +32,7 @@
     let
       inputs = import ./.tack // {
         inherit hueforge-bin feedback-bin;
+        # WORKAROUND(tack-inputs-prime): see WORKAROUNDS.md
         # flake-parts builds `inputs'` from `self.inputs`, which Nix only fills
         # with native inputs.
         self = self // {

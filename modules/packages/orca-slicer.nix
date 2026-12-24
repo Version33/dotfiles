@@ -18,6 +18,7 @@
       packages.orca-slicer = pkgs.appimageTools.wrapType2 {
         inherit pname version src;
 
+        # WORKAROUND(fhs-diewithparent): see WORKAROUNDS.md
         # bwrap defaults to --die-with-parent, killing the app when the launcher's
         # helper exits (niri/DMS) — terminal launches "worked" only by accident.
         dieWithParent = false;
