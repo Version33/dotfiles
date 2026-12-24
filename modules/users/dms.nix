@@ -1,10 +1,7 @@
+{ self, ... }:
 {
   flake.modules.nixos.users-dms =
-    {
-      self,
-      pkgs,
-      ...
-    }:
+    { pkgs, ... }:
     let
       inherit (pkgs.stdenv.hostPlatform) system;
       # Catppuccin from the DMS theme registry. Multi-variant theme; its dark

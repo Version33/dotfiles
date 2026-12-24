@@ -1,7 +1,7 @@
+{ inputs, ... }:
 {
   flake.modules.nixos.evo-control =
     {
-      inputs,
       pkgs,
       config,
       lib,

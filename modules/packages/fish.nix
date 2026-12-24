@@ -1,5 +1,6 @@
 {
   inputs,
+  self,
   lib,
   ...
 }:
@@ -130,7 +131,7 @@
     };
 
   flake.modules.nixos.wrapped-fish =
-    { self, pkgs, ... }:
+    { pkgs, ... }:
     {
       programs.fish = {
         enable = true;

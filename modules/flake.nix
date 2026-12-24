@@ -10,9 +10,6 @@
   # NixOS system configurations
   flake.nixosConfigurations = {
     k0or = inputs.nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit inputs self;
-      };
       modules = [
         ../hardware-configuration.nix
       ]
