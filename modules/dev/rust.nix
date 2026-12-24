@@ -329,7 +329,7 @@
       };
     };
 
-  flake.modules.nixos.dev-rust =
+  flake.modules.nixos.rust =
     { pkgs, ... }:
     let
       inherit (pkgs.stdenv.hostPlatform) system;

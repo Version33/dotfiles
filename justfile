@@ -22,7 +22,7 @@ build:
 
 # Update tack pins and godot, switch to new config, and commit the bump
 update:
-    nix run .#update && if git diff --quiet .tack modules/packages/godot.nix; then echo "No updates."; else just switch && git commit .tack modules/packages/godot.nix -m "chore(lock): $(date -I) input bump"; fi
+    nix run .#update && if git diff --quiet .tack modules/dev/godot.nix; then echo "No updates."; else just switch && git commit .tack modules/dev/godot.nix -m "chore(lock): $(date -I) input bump"; fi
 
 # Update specific pin (e.g., just update-input nixpkgs)
 update-input INPUT:

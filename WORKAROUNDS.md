@@ -30,14 +30,14 @@ libratbag 0.18 and piper 0.8 lack G502 X Plus support (libratbag PRs #1693,
 **Remove when** nixpkgs ships libratbag > 0.18 / piper > 0.8. Still 0.18 / 0.8
 in the locked nixpkgs as of 2026-12-24.
 
-### lact-yaml-int-keys — `modules/hardware/amdgpu.nix`
+### lact-yaml-int-keys — `modules/hosts/k0or/amdgpu.nix`
 `services.lact.settings` renders the fan curve's integer keys as quoted YAML
 strings (Nix attribute names are strings); the daemon then rejects the whole
 config. We `mkForce` `/etc/lact/config.yaml` to a sed-unquoted copy.
 **Remove when** the nixpkgs `services.lact` module emits integer keys
 (unreported upstream so far).
 
-### fhs-diewithparent — `modules/packages/{osu,hueforge,orca-slicer}.nix`, `modules/users/packages.nix` (Steam)
+### fhs-diewithparent — `modules/gaming/{osu,steam}.nix`, `modules/printing/{hueforge,orca-slicer}.nix`
 `bwrap --die-with-parent` kills the app when the short-lived spawn helper of
 niri/DMS exits. Each FHS/AppImage wrapper is built with `dieWithParent =
 false`; osu needs an `appimageTools` override because nixpkgs `osu-lazer-bin`
@@ -52,7 +52,7 @@ per-package overrides are declarative and cover every launch path, so they stay.
 
 ## Waiting on project upstreams
 
-### dux-shell-patches — `modules/packages/dux-shell.nix`
+### dux-shell-patches — `modules/desktop/dux-shell.nix`
 One source patch; **it breaks `patchPhase` when upstream touches the
 patched lines** (happened on the 2026-11-11 bump — regenerate with
 `sed 's/Name\.String()/Name.ValueString()/g'` + `diff -u` against the new
@@ -62,7 +62,7 @@ source, or drop if obsolete).
   (`"binds"`, `"Mod+Q"`) never matches. Patch uses `ValueString()`.
   **Remove when** upstream no longer calls `Name.String()` there.
 
-### xwayland-satellite-popup — `modules/packages/niri.nix`
+### xwayland-satellite-popup — `modules/desktop/niri.nix`
 Popup X11→logical→X11 round-trip drops a pixel at fractional scale; strict
 clients (JUCE in wine/yabridge, e.g. ShaperBox 3) dismiss instantly.
 **Remove when** Supreeeme/xwayland-satellite PR #458 merges and nixpkgs ships
@@ -75,14 +75,14 @@ Upstream now pins `zig_0_15` for one package but another still uses
 `pkgs.zig`. We pin `zig_0_15` for both.
 **Remove when** the upstream flake pins zig everywhere.
 
-### goofcord-agc-volume — `modules/packages/goofcord.nix`
+### goofcord-agc-volume — `modules/desktop/goofcord.nix`
 Chromium's `WebRtcAllowInputVolumeAdjustment` lets WebRTC's gain control write
 the system microphone volume. GoofCord has no setting for it, so we unpack
 `app.asar`, append the feature to its disabled-features list and repack.
 **Breaks the build** (`--replace-fail`) when upstream changes that list.
 **Remove when** GoofCord disables the feature or exposes a setting.
 
-### wireplumber-reprobe — `modules/hardware/sound.nix`
+### wireplumber-reprobe — `modules/audio/pipewire.nix`
 WirePlumber sometimes finishes ALSA probing with a card reporting zero
 profiles; pipewire-pulse then exposes a NULL active profile, which crashes
 Steam's bundled `libaudio.so`. A user oneshot restarts WirePlumber when it
@@ -90,7 +90,7 @@ sees that state.
 **Remove when** the unit has logged no restart for a few weeks
 (`journalctl --user -u wireplumber-reprobe`).
 
-### rtl8126-forced-slave — `modules/network/networking.nix`
+### rtl8126-forced-slave — `modules/hosts/k0or/network.nix`
 On the 5 Gbps link to the BGW320-505 (fw 6.40.4) the RTL8126 (r8169) corrupts
 frames whenever it resolves as clock master: 66–72% ping loss, hardware
 `rx_errors` climbing; as slave the link is clean. Since 2026-11-16 the gateway
@@ -104,7 +104,7 @@ partner that also forces slave.
 consecutive retrains with the unit disabled (gateway firmware change), or the
 NIC/gateway is replaced.
 
-### feedback-salvaged — `modules/packages/feedback.nix`, `flake.nix`
+### feedback-salvaged — `modules/desktop/feedback.nix`, `flake.nix`
 `github.com/got-feedback/feedBack-desktop` and its rolling `nightly` release
 went 404 on 2026-12-11 (org shows no public repos), and the pinned AppImage was
 no longer in the store. The package is built from the unpacked tree of the
@@ -118,7 +118,7 @@ it breaks the build.
 
 ## Preference patches
 
-### niri-no-fullscreen-move — `modules/packages/niri.nix`
+### niri-no-fullscreen-move — `modules/desktop/niri.nix`
 Preference patch (refuse Mod+LMB move on fullscreen windows instead of
 unfullscreening), not a bug fix. Keep as long as wanted; regenerate if niri's
 drag code moves.
