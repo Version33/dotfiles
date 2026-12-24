@@ -53,9 +53,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "66700cdbbb2ce4ba0009665bcb008f4525d4aaf2",
-    "narHash": "sha256-5nsFIfTtv6JMJFBIEXNWG6CcFXVPQQ2MLP97Z/6BXGA=",
-    "lastModified": 1797768663,
+    "rev": "757b2ac18143970ba45009f8d809ea76bcc59f10",
+    "narHash": "sha256-WL2OgzSqwHhEZ4HJlI2k4GCI8+ibVhZ8uygg5vvNmo0=",
+    "lastModified": 1797947096,
     "public": true
   },
   "flake-parts": {
@@ -71,9 +71,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "fd4591dd71f22f30e8fa14ccfeb220078ce61560",
-    "narHash": "sha256-TlE/u6HIq6il4XBboyKggyDCaPbNnzeorvoHK1zjlRo=",
-    "lastModified": 1797811571,
+    "rev": "f04072a1ea705dd07bbc2b425faef6dd07fd6495",
+    "narHash": "sha256-8EYU2V8mVrMb6Pp2R+GawkRe1w37M8HMzdo/fOb1gEk=",
+    "lastModified": 1798129882,
     "public": true
   },
   "import-tree": {
@@ -104,9 +104,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "lanzaboote",
-    "rev": "0600f629bf7ab7443b78f9bef39060cc8de61ce5",
-    "narHash": "sha256-NVM0Q9lDpRPsT+XrKWGMcDbxLaxtixefMrGPk6xVndc=",
-    "lastModified": 1797774781,
+    "rev": "0780d2a09dc4b658c0a18194533eea1458a18e9a",
+    "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo=",
+    "lastModified": 1797969804,
     "public": true
   },
   "nixpkgs": {
@@ -137,9 +137,9 @@
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "642572e08c39b7108e9dba45edfad95cb8966a0c",
-    "narHash": "sha256-y5nvSosIciUZ0auKbAM9yuIgNDrx2PDwAnYn6ZVQpv8=",
-    "lastModified": 1797702797
+    "rev": "f7b00e7289dc3bf8fb2674932b902f5429c2246d",
+    "narHash": "sha256-uM4JF0l2TMXZivVPtvyhS+9YV8zVpaEeyaO4CZfBQII=",
+    "lastModified": 1797864150
   },
   "rust-overlay": {
     "type": "github",
