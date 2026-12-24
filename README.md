@@ -1,6 +1,8 @@
 # v33's NixOS Configuration
 
-A NixOS configuration.
+NixOS configuration for two machines: `k0or` (desktop, built and switched
+locally) and `homeserver` (built here, pushed with `just deploy`). Both share
+one nixpkgs pin, so `just update` also changes what the next deploy ships.
 
 ```bash
 # Build and switch to configuration (uses nom for better output)

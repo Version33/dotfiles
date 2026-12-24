@@ -13,6 +13,7 @@
           nix-tree # Visualize dependency tree
           nix-output-monitor # Better build output (alias: nom)
           just # Command runner (for justfile)
+          inputs.deploy-rs.packages.${system}.default # `deploy .#homeserver`
           inputs.tack.packages.${system}.tack # Input pinning (.tack/); tracks upstream releases
         ];
       };

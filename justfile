@@ -109,3 +109,41 @@ search PACKAGE:
 # Enter development shell
 dev:
     nix develop
+
+# --- homeserver (built here, pushed with deploy-rs; `deploy` is in the dev shell) ---
+
+# Build the server's system without deploying
+server-build:
+    nix build --no-link .#nixosConfigurations.homeserver.config.system.build.toplevel
+
+# Deploy to the server (push closure, activate with magic rollback)
+deploy:
+    deploy .#homeserver
+
+# Push and evaluate the activation on the server without switching to it
+deploy-dry:
+    deploy .#homeserver --dry-activate
+
+# Deploy, but only make the config active from the next boot
+deploy-boot:
+    deploy .#homeserver --boot
+
+# Deploy prompting for the sudo password; needed before the NOPASSWD rule is live
+deploy-interactive:
+    deploy .#homeserver --interactive-sudo true
+
+# Roll the server back to its previous system generation
+server-rollback:
+    ssh -t homeserver "sudo nix-env --rollback -p /nix/var/nix/profiles/system && sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch"
+
+# Closure diff: server's running system vs a fresh local build (needs its closure locally)
+server-diff:
+    nix store diff-closures "$(ssh homeserver readlink -f /run/current-system)" "$(nix build --no-link --print-out-paths .#nixosConfigurations.homeserver.config.system.build.toplevel)"
+
+# Clean up old generations on the server (keeps last 30 days)
+server-clean:
+    ssh -t homeserver "sudo nix-collect-garbage --delete-older-than 30d"
+
+# List the server's system generations
+server-generations:
+    ssh homeserver "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system"

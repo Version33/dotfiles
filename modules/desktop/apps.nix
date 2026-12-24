@@ -42,6 +42,13 @@
           wlrctl # misc wlroots protocol control
         ])
         ++ (with pkgs; [
+          # Spell checking
+          nuspell
+          hyphen
+          hunspell
+          hunspellDicts.en_US
+        ])
+        ++ (with pkgs; [
           # Wine
           wineWow64Packages.staging
           winetricks

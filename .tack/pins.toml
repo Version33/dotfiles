@@ -94,3 +94,17 @@ url = "github:Ap6661/septabee-flake"
 url = "github:instantOS/instantCLI"
 type = "fetch"
 tag = "v{version}"
+
+# --- homeserver (modules/hosts/homeserver) ---
+
+# Media server suite
+[inputs.nixarr]
+url = "github:rasmus-kirk/nixarr"
+
+# Remote deploys with magic rollback
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+
+# Minecraft servers (used by services/_minecraft, currently disabled)
+[inputs.nix-minecraft]
+url = "github:Infinidoge/nix-minecraft"
