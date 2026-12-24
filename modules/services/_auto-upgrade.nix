@@ -5,7 +5,7 @@
     system.autoUpgrade = {
       enable = true;
       operation = "switch"; # If you don't want to apply updates immediately, only after rebooting, use `boot` option in this case
-      flake = "/etc/nixos";
+      flake = "/home/vee/nixos";
       flags = [
         "--update-input"
         "nixpkgs"

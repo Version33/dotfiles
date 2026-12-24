@@ -1,5 +1,5 @@
 # mpv as the system media player: installed and registered as the default
-# handler for audio/video so double-clicking in Dolphin (or `xdg-open`) opens it.
+# handler for audio/video so double-clicking in Nautilus (or `xdg-open`) opens it.
 {
   flake.modules.nixos.users-mpv =
     { pkgs, lib, ... }:

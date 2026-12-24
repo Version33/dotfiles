@@ -2,17 +2,13 @@
   flake.modules.nixos.services =
     { pkgs, ... }:
     {
-      programs = {
-        dconf.enable = true;
-        xfconf.enable = true; # Xfce configuration storage system
-      };
+      programs.dconf.enable = true;
 
       services = {
         dbus = {
           enable = true;
           implementation = "broker";
         };
-        tumbler.enable = true; # D-Bus thumbnailer service
         fwupd.enable = true; # firmware updates over D-Bus
       };
 

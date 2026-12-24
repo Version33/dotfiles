@@ -1,4 +1,3 @@
-{ ... }:
 {
   flake.modules.neovim.keymaps-tools =
     { pkgs, lib, ... }:

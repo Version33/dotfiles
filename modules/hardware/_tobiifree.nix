@@ -1,21 +1,16 @@
 { inputs, ... }:
 {
   flake.modules.nixos.tobiifree =
-    {
-      pkgs,
-      config,
-      lib,
-      ...
-    }:
+    { pkgs, ... }:
     let
       # WORKAROUND(tobiifree-zig): our nixpkgs zig is 0.16, driver needs 0.15 — see WORKAROUNDS.md
-      tobiifreed = inputs.tobiifree.packages.x86_64-linux.tobiifreed.overrideAttrs (old: {
+      tobiifreed = inputs.tobiifree.packages.x86_64-linux.tobiifreed.overrideAttrs (_: {
         nativeBuildInputs = [
           pkgs.zig_0_15
           pkgs.pkg-config
         ];
       });
-      tobiifree-overlay = inputs.tobiifree.packages.x86_64-linux.tobiifree-overlay.overrideAttrs (old: {
+      tobiifree-overlay = inputs.tobiifree.packages.x86_64-linux.tobiifree-overlay.overrideAttrs (_: {
         nativeBuildInputs = [
           pkgs.zig_0_15
           pkgs.pkg-config
