@@ -2,7 +2,7 @@
   "$declared": {
     "ableton-linux": "github:shibco/ableton-linux",
     "audio-nix": "github:polygon/audio.nix",
-    "deploy-rs": "github:serokell/deploy-rs?rev=0dda8bf218e333833cb7490fab343f86c5e26237",
+    "deploy-rs": "github:serokell/deploy-rs",
     "evo-control": "github:briannadon/evo-control?rev=17043c73fa48378d130f9d85b14d687f886f2881",
     "fenix": "github:nix-community/fenix",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -10,8 +10,8 @@
     "import-tree": "github:vic/import-tree",
     "instantcli": "github:instantOS/instantCLI",
     "lanzaboote": "github:nix-community/lanzaboote",
-    "nix-minecraft": "github:Infinidoge/nix-minecraft?rev=677adc1efe5da190dc3206ee21f05c13cf72cc59",
-    "nixarr": "github:rasmus-kirk/nixarr?rev=8bbadb5c4ccb3e06ce58b8517997c7633db7a51d",
+    "nix-minecraft": "github:Infinidoge/nix-minecraft",
+    "nixarr": "github:rasmus-kirk/nixarr",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nvf": "github:NotAShelf/nvf",
     "septabee": "github:Ap6661/septabee-flake",
@@ -42,9 +42,9 @@
     "type": "github",
     "owner": "serokell",
     "repo": "deploy-rs",
-    "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
-    "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
-    "lastModified": 1797272072,
+    "rev": "0ce0cab976b2b9fad4ebbe21d366300830f4a67a",
+    "narHash": "sha256-kGDkmMIvKt7Kiq3tzIa+iHVVG2SPH+6tNcbm57sp65U=",
+    "lastModified": 1798042246,
     "public": true
   },
   "evo-control": {
@@ -124,9 +124,9 @@
     "type": "github",
     "owner": "Infinidoge",
     "repo": "nix-minecraft",
-    "rev": "677adc1efe5da190dc3206ee21f05c13cf72cc59",
-    "narHash": "sha256-SyKCDuYGzM50buOTN7E5lTBCG/o9ZfNX0AWGad1O0m0=",
-    "lastModified": 1797741502,
+    "rev": "156dcd0d96acf10792bf6cc0074e93ee6fc5f7b9",
+    "narHash": "sha256-jZCmbUN0koyCTgTX5vmhxy9l/EXxGmfPH2LaigdxvnI=",
+    "lastModified": 1798091108,
     "public": true
   },
   "nixarr": {
