@@ -1,0 +1,139 @@
+{
+  inputs,
+  self,
+  lib,
+  ...
+}:
+{
+  perSystem =
+    { pkgs, self', ... }:
+    let
+      starship = self'.packages.starship;
+      atuin = self'.packages.atuin;
+      runtimePkgs = [
+        starship
+        pkgs.zoxide
+        pkgs.eza
+        pkgs.fastfetch
+        atuin
+      ];
+      # Compact greeting: small distro logo, one-line separator, few modules.
+      fastfetchConf = pkgs.writeText "fastfetch.jsonc" ''
+        {
+          "logo": { "type": "small", "padding": { "top": 1 } },
+          "display": { "separator": " " },
+          "modules": [
+            "os",
+            "kernel",
+            "wm",
+            "shell",
+            "uptime",
+            "memory",
+            "break",
+            "colors"
+          ]
+        }
+      '';
+      fishConf =
+        pkgs.writeText "config.fish" # fish
+          ''
+
+            # The wrapper suffixes PATH with these, but NixOS' /etc/set-environment
+            # (sourced by /etc/fish/config.fish for login shells, e.g. ssh) does
+            # `export PATH=...` and wipes it before -C runs; the `* init fish`
+            # snippets below call their tools by bare name. Re-append, idempotent.
+            fish_add_path --global --path --append ${
+              lib.concatMapStringsSep " " (p: "${lib.getBin p}/bin") runtimePkgs
+            }
+
+            # The wrapper passes this file via -C for *every* fish invocation,
+            # including scripts — keep prompt/alias setup interactive-only.
+            if status is-interactive
+              # fastfetch greeting (function overrides the default $fish_greeting)
+              function fish_greeting
+                ${lib.getExe pkgs.fastfetch} --config ${fastfetchConf}
+              end
+              fish_vi_key_bindings
+
+              # starship init embeds the unwrapped binary's current_exe(), bypassing
+              # the wrapper's env at each prompt call — export its config path here.
+              set -gx STARSHIP_CONFIG ${starship.configFile}
+              ${lib.getExe starship} init fish | source
+
+              # direnv hook
+              if type -q direnv
+                direnv hook fish | source
+              end
+
+              # zoxide
+              ${lib.getExe pkgs.zoxide} init fish | source
+
+              # atuin — Ctrl-R only; Up-arrow keeps fish's native history.
+              ${lib.getExe atuin} init fish --disable-up-arrow | source
+
+              # `spf` — superfile, cd'ing to the dir it was left in on quit.
+              # superfile (cd_on_quit) writes `cd '<dir>'` to its lastdir file.
+              function spf
+                command superfile $argv
+                set -l lastdir (set -q XDG_STATE_HOME; and echo $XDG_STATE_HOME; or echo ~/.local/state)/superfile/lastdir
+                if test -f $lastdir
+                  source $lastdir
+                  rm -f $lastdir
+                end
+              end
+
+              # aliases
+              alias ls "eza --icons=auto --color=auto --group-directories-first"
+              alias ll "eza -la --icons=auto --git --header --time-style=relative --group-directories-first"
+              alias la "eza -a --icons=auto --group-directories-first"
+              alias lt "eza --tree --icons=auto --level=2"
+              alias v "nvim"
+              alias yz "yazi"
+              alias g "git"
+              alias lg "lazygit"
+              alias conf "z ~/.config"
+              alias nixos "z ~/nixos"
+              alias reboot-windows "systemctl reboot --boot-loader-entry=auto-windows"
+              alias nsgc "sudo nix-store --gc"
+
+              function reboot-to-windows
+                set -l id (sudo efibootmgr | string match -rg '^Boot([0-9A-Fa-f]{4})\*?\s+Windows Boot Manager')[1]
+                if test -z "$id"
+                  echo "reboot-to-windows: no \"Windows Boot Manager\" entry found in efibootmgr output" >&2
+                  return 1
+                end
+                sudo efibootmgr --bootnext $id
+                sudo systemctl reboot
+              end
+            end
+          '';
+    in
+    {
+      packages.fish =
+        (inputs.wrapper-modules.lib.wrapPackage {
+          inherit pkgs;
+          package = pkgs.fish;
+          inherit runtimePkgs;
+          flags = {
+            "-C" = "source ${fishConf}";
+          };
+        })
+        // {
+          shellPath = "/bin/fish";
+        };
+    };
+
+  flake.modules.nixos.fish =
+    { pkgs, ... }:
+    {
+      programs.fish = {
+        enable = true;
+        package = self.packages.${pkgs.stdenv.hostPlatform.system}.fish;
+      };
+
+      programs.direnv = {
+        enable = true;
+        nix-direnv.enable = true;
+      };
+    };
+}
