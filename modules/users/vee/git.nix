@@ -1,8 +1,4 @@
-{
-  inputs,
-  lib,
-  ...
-}:
+{ inputs, ... }:
 {
   perSystem =
     { pkgs, ... }:
@@ -17,8 +13,19 @@
         **/.claude/settings.local.json
       '';
 
-      gitconfig = pkgs.writeText "gitconfig" (
-        lib.generators.toGitINI {
+    in
+    {
+      # GIT_CONFIG_GLOBAL points at the generated file, replacing ~/.gitconfig
+      # and ~/.config/git/config; `git config --global` writes fail (store
+      # path) — edit this file instead.
+      packages.git-vee = inputs.wrapper-modules.wrappers.git.wrap {
+        inherit pkgs;
+        runtimePkgs = [ pkgs.delta ];
+        settings = {
+          user = {
+            name = "Version33";
+            email = "vee@versionthirtythr.ee";
+          };
           include.path = toString deltaTheme;
           core = {
             excludesfile = toString globalIgnore;
@@ -63,22 +70,6 @@
             prompt = false;
             delta.cmd = "delta \"$LOCAL\" \"$MERGED\" \"$REMOTE\" --side-by-side";
           };
-        }
-      );
-    in
-    {
-      packages.git-vee = inputs.wrapper-modules.lib.wrapPackage {
-        inherit pkgs;
-        package = pkgs.git;
-        runtimePkgs = [ pkgs.delta ];
-        env = rec {
-          GIT_AUTHOR_NAME = "Version33";
-          GIT_AUTHOR_EMAIL = "vee@versionthirtythr.ee";
-          GIT_COMMITTER_NAME = GIT_AUTHOR_NAME;
-          GIT_COMMITTER_EMAIL = GIT_AUTHOR_EMAIL;
-          # Replaces ~/.gitconfig and ~/.config/git/config; `git config
-          # --global` writes fail (store path) — edit this file instead.
-          GIT_CONFIG_GLOBAL = toString gitconfig;
         };
       };
     };
