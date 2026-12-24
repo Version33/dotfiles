@@ -1,44 +1,32 @@
-{ inputs, lib, ... }:
+{ inputs, ... }:
 {
   perSystem =
     { pkgs, ... }:
-    let
-      settings = {
-        font_family = "JetBrainsMono Nerd Font Mono";
-        font_size = 12;
-
-        enable_audio_bell = "no";
-        cursor_text_color = "background";
-        cursor_trail = 3;
-
-        copy_on_select = "clipboard";
-        map = [ "ctrl+v paste_from_clipboard" ];
-        allow_remote_control = "socket-only";
-        listen_on = "unix:@mykitty";
-        shell_integration = "enabled";
-      };
-
-      toKittyConf = lib.generators.toKeyValue {
-        listsAsDuplicateKeys = true;
-        mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
-      };
-
-      configFile = pkgs.writeText "kitty.conf" ''
-        ${toKittyConf settings}
-        include ${
-          pkgs.fetchurl {
-            url = "https://raw.githubusercontent.com/catppuccin/kitty/43098316202b84d6a71f71aaf8360f102f4d3f1a/themes/mocha.conf";
-            sha256 = "1kgr1vi9n083w3xw8ndwqkh03w74ma0ajg5m6pzy9fj2smycjski";
-          }
-        }
-      '';
-    in
     {
-      packages.kitty = inputs.wrapper-modules.lib.wrapPackage {
+      packages.kitty = inputs.wrapper-modules.wrappers.kitty.wrap {
         inherit pkgs;
-        package = pkgs.kitty;
-        flags = {
-          "-c" = toString configFile;
+
+        font = {
+          name = "JetBrainsMono Nerd Font Mono";
+          size = 12;
+        };
+        themeFile = "Catppuccin-Mocha"; # from pkgs.kitty-themes
+
+        keybindings."ctrl+v" = "paste_from_clipboard";
+
+        settings = {
+          enable_audio_bell = false;
+          cursor_text_color = "background";
+          cursor_trail = 3;
+
+          copy_on_select = "clipboard";
+          allow_remote_control = "socket-only";
+          listen_on = "unix:@mykitty";
+          shell_integration = "enabled";
+
+          # In catppuccin/kitty's mocha.conf but missing from kitty-themes' copy.
+          scrollbar_handle_color = "#9399b2";
+          scrollbar_track_color = "#45475a";
         };
       };
     };

@@ -1,19 +1,16 @@
-{
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 {
   perSystem =
     { pkgs, ... }:
     {
-      packages.git-angel = inputs.wrapper-modules.lib.wrapPackage {
+      # GIT_CONFIG_GLOBAL points at the generated file, replacing ~/.gitconfig
+      # and ~/.config/git/config; `git config --global` writes fail (store
+      # path) — edit this file instead.
+      packages.git-angel = inputs.wrapper-modules.wrappers.git.wrap {
         inherit pkgs;
-        package = pkgs.git;
-        env = rec {
-          GIT_AUTHOR_NAME = "Angel";
-          GIT_AUTHOR_EMAIL = "angel@example.com";
-          GIT_COMMITTER_NAME = GIT_AUTHOR_NAME;
-          GIT_COMMITTER_EMAIL = GIT_AUTHOR_EMAIL;
+        settings.user = {
+          name = "Angel";
+          email = "angel@example.com";
         };
       };
     };

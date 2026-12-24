@@ -2,38 +2,23 @@
 {
   perSystem =
     { pkgs, ... }:
-    let
-      # Config dir must be a dir; history stays in the writable XDG data dir.
-      configDir = pkgs.runCommandLocal "atuin-config" { } ''
-        mkdir -p $out
-        cp ${configFile} $out/config.toml
-      '';
-      configFile = pkgs.writeText "atuin-config.toml" ''
-        ## No sync account configured — stay local.
-        auto_sync = false
-        update_check = false
-
-        ## UI
-        style = "compact"
-        inline_height = 20
-        show_preview = true
-
-        ## <Enter> puts the command on the prompt instead of running it.
-        enter_accept = false
-      '';
-    in
     {
-      packages.atuin =
-        (inputs.wrapper-modules.lib.wrapPackage {
-          inherit pkgs;
-          package = pkgs.atuin;
-          # envDefault: an explicit ATUIN_CONFIG_DIR still wins.
-          envDefault = {
-            ATUIN_CONFIG_DIR = "${configDir}";
-          };
-        })
-        // {
-          inherit configDir configFile;
+      # History stays in the writable XDG data dir; only the config is pinned.
+      packages.atuin = inputs.wrapper-modules.wrappers.atuin.wrap {
+        inherit pkgs;
+        settings = {
+          # No sync account configured — stay local.
+          auto_sync = false;
+          update_check = false;
+
+          # UI
+          style = "compact";
+          inline_height = 20;
+          show_preview = true;
+
+          # <Enter> puts the command on the prompt instead of running it.
+          enter_accept = false;
         };
+      };
     };
 }
