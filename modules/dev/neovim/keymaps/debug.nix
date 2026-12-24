@@ -1,156 +1,33 @@
+let
+  inherit (import ./_bind.nix) bindLua;
+in
 {
   flake.modules.neovim.keymaps-debug = {
     config.vim.keymaps = [
       # ── nvim-dap (LazyVim) ────────────────────────────────────────────
-      {
-        key = "<leader>dB";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').set_breakpoint(vim.fn.input('Breakpoint condition: ')) end";
-        silent = true;
-        desc = "Breakpoint Condition";
-      }
-      {
-        key = "<leader>db";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').toggle_breakpoint() end";
-        silent = true;
-        desc = "Toggle Breakpoint";
-      }
-      {
-        key = "<leader>dc";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').continue() end";
-        silent = true;
-        desc = "Run/Continue";
-      }
-      {
-        key = "<leader>dC";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').run_to_cursor() end";
-        silent = true;
-        desc = "Run to Cursor";
-      }
-      {
-        key = "<leader>dg";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').goto_() end";
-        silent = true;
-        desc = "Go to Line (No Execute)";
-      }
-      {
-        key = "<leader>di";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').step_into() end";
-        silent = true;
-        desc = "Step Into";
-      }
-      {
-        key = "<leader>dj";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').down() end";
-        silent = true;
-        desc = "Down";
-      }
-      {
-        key = "<leader>dk";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').up() end";
-        silent = true;
-        desc = "Up";
-      }
-      {
-        key = "<leader>dl";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').run_last() end";
-        silent = true;
-        desc = "Run Last";
-      }
-      {
-        key = "<leader>do";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').step_out() end";
-        silent = true;
-        desc = "Step Out";
-      }
-      {
-        key = "<leader>dO";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').step_over() end";
-        silent = true;
-        desc = "Step Over";
-      }
-      {
-        key = "<leader>dP";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').pause() end";
-        silent = true;
-        desc = "Pause";
-      }
-      {
-        key = "<leader>dr";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').repl.toggle() end";
-        silent = true;
-        desc = "Toggle REPL";
-      }
-      {
-        key = "<leader>ds";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').session() end";
-        silent = true;
-        desc = "Session";
-      }
-      {
-        key = "<leader>dt";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap').terminate() end";
-        silent = true;
-        desc = "Terminate";
-      }
-      {
-        key = "<leader>dw";
-        mode = "n";
-        lua = true;
-        action = "function() require('dap.ui.widgets').hover() end";
-        silent = true;
-        desc = "Widgets";
-      }
+      (bindLua "n" "<leader>dB"
+        "function() require('dap').set_breakpoint(vim.fn.input('Breakpoint condition: ')) end"
+        "Breakpoint Condition"
+      )
+      (bindLua "n" "<leader>db" "function() require('dap').toggle_breakpoint() end" "Toggle Breakpoint")
+      (bindLua "n" "<leader>dc" "function() require('dap').continue() end" "Run/Continue")
+      (bindLua "n" "<leader>dC" "function() require('dap').run_to_cursor() end" "Run to Cursor")
+      (bindLua "n" "<leader>dg" "function() require('dap').goto_() end" "Go to Line (No Execute)")
+      (bindLua "n" "<leader>di" "function() require('dap').step_into() end" "Step Into")
+      (bindLua "n" "<leader>dj" "function() require('dap').down() end" "Down")
+      (bindLua "n" "<leader>dk" "function() require('dap').up() end" "Up")
+      (bindLua "n" "<leader>dl" "function() require('dap').run_last() end" "Run Last")
+      (bindLua "n" "<leader>do" "function() require('dap').step_out() end" "Step Out")
+      (bindLua "n" "<leader>dO" "function() require('dap').step_over() end" "Step Over")
+      (bindLua "n" "<leader>dP" "function() require('dap').pause() end" "Pause")
+      (bindLua "n" "<leader>dr" "function() require('dap').repl.toggle() end" "Toggle REPL")
+      (bindLua "n" "<leader>ds" "function() require('dap').session() end" "Session")
+      (bindLua "n" "<leader>dt" "function() require('dap').terminate() end" "Terminate")
+      (bindLua "n" "<leader>dw" "function() require('dap.ui.widgets').hover() end" "Widgets")
 
       # ── nvim-dap-ui (LazyVim) ─────────────────────────────────────────
-      {
-        key = "<leader>du";
-        mode = "n";
-        lua = true;
-        action = "function() require('dapui').toggle({}) end";
-        silent = true;
-        desc = "Dap UI";
-      }
-      {
-        key = "<leader>de";
-        mode = [
-          "n"
-          "x"
-        ];
-        lua = true;
-        action = "function() require('dapui').eval() end";
-        silent = true;
-        desc = "Eval";
-      }
+      (bindLua "n" "<leader>du" "function() require('dapui').toggle({}) end" "Dap UI")
+      (bindLua [ "n" "x" ] "<leader>de" "function() require('dapui').eval() end" "Eval")
     ];
   };
 }

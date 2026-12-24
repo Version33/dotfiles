@@ -1,221 +1,69 @@
+let
+  inherit (import ./_bind.nix) bind bindLua;
+in
 {
   flake.modules.neovim.keymaps-lsp = {
     config.vim.keymaps = [
       # ── Diagnostics ───────────────────────────────────────────────────
-      {
-        key = "<leader>cd";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.open_float() end";
-        silent = true;
-        desc = "Line Diagnostics";
-      }
-      {
-        key = "]d";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.jump({ count=vim.v.count1, float=true }) end";
-        silent = true;
-        desc = "Next Diagnostic";
-      }
-      {
-        key = "[d";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.jump({ count=-vim.v.count1, float=true }) end";
-        silent = true;
-        desc = "Prev Diagnostic";
-      }
-      {
-        key = "]e";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.jump({ count=vim.v.count1,  severity=vim.diagnostic.severity.ERROR, float=true }) end";
-        silent = true;
-        desc = "Next Error";
-      }
-      {
-        key = "[e";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.jump({ count=-vim.v.count1, severity=vim.diagnostic.severity.ERROR, float=true }) end";
-        silent = true;
-        desc = "Prev Error";
-      }
-      {
-        key = "]w";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.jump({ count=vim.v.count1,  severity=vim.diagnostic.severity.WARN, float=true }) end";
-        silent = true;
-        desc = "Next Warning";
-      }
-      {
-        key = "[w";
-        mode = "n";
-        lua = true;
-        action = "function() vim.diagnostic.jump({ count=-vim.v.count1, severity=vim.diagnostic.severity.WARN, float=true }) end";
-        silent = true;
-        desc = "Prev Warning";
-      }
+      (bindLua "n" "<leader>cd" "function() vim.diagnostic.open_float() end" "Line Diagnostics")
+      (bindLua "n" "]d" "function() vim.diagnostic.jump({ count=vim.v.count1, float=true }) end"
+        "Next Diagnostic"
+      )
+      (bindLua "n" "[d" "function() vim.diagnostic.jump({ count=-vim.v.count1, float=true }) end"
+        "Prev Diagnostic"
+      )
+      (bindLua "n" "]e"
+        "function() vim.diagnostic.jump({ count=vim.v.count1,  severity=vim.diagnostic.severity.ERROR, float=true }) end"
+        "Next Error"
+      )
+      (bindLua "n" "[e"
+        "function() vim.diagnostic.jump({ count=-vim.v.count1, severity=vim.diagnostic.severity.ERROR, float=true }) end"
+        "Prev Error"
+      )
+      (bindLua "n" "]w"
+        "function() vim.diagnostic.jump({ count=vim.v.count1,  severity=vim.diagnostic.severity.WARN, float=true }) end"
+        "Next Warning"
+      )
+      (bindLua "n" "[w"
+        "function() vim.diagnostic.jump({ count=-vim.v.count1, severity=vim.diagnostic.severity.WARN, float=true }) end"
+        "Prev Warning"
+      )
 
       # ── LSP ───────────────────────────────────────────────────────────
-      {
-        key = "<leader>cf";
-        mode = [
-          "n"
-          "x"
-        ];
-        lua = true;
-        action = "function() require('conform').format({ force=true }) end";
-        silent = true;
-        desc = "Format";
-      }
-      {
-        key = "<leader>cF";
-        mode = [
-          "n"
-          "x"
-        ];
-        lua = true;
-        action = "function() require('conform').format({ formatters={'injected'}, timeout_ms=3000 }) end";
-        silent = true;
-        desc = "Format Injected Langs";
-      }
-      {
-        key = "<leader>ca";
-        mode = [
-          "n"
-          "x"
-        ];
-        lua = true;
-        action = "function() vim.lsp.buf.code_action() end";
-        silent = true;
-        desc = "Code Action";
-      }
-      {
-        key = "<leader>cr";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.rename() end";
-        silent = true;
-        desc = "Rename";
-      }
-      {
-        key = "<leader>cl";
-        mode = "n";
-        action = "<cmd>checkhealth vim.lsp<cr>";
-        silent = true;
-        desc = "Lsp Info";
-      }
-      {
-        key = "<leader>co";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.code_action({ apply=true, context={only={'source.organizeImports'}} }) end";
-        silent = true;
-        desc = "Organize Imports";
-      }
-      {
-        key = "<leader>cc";
-        mode = [
-          "n"
-          "x"
-        ];
-        lua = true;
-        action = "function() vim.lsp.codelens.run() end";
-        silent = true;
-        desc = "Run Codelens";
-      }
-      {
-        key = "<leader>cC";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.codelens.refresh() end";
-        silent = true;
-        desc = "Refresh Codelens";
-      }
-      {
-        key = "gd";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.definition() end";
-        silent = true;
-        desc = "Goto Definition";
-      }
-      {
-        key = "gD";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.declaration() end";
-        silent = true;
-        desc = "Goto Declaration";
-      }
-      {
-        key = "gr";
-        mode = "n";
-        lua = true;
-        action = "function() require('fzf-lua').lsp_references() end";
-        silent = true;
-        nowait = true;
-        desc = "References";
-      }
-      {
-        key = "gI";
-        mode = "n";
-        lua = true;
-        action = "function() require('fzf-lua').lsp_implementations() end";
-        silent = true;
-        desc = "Goto Implementation";
-      }
-      {
-        key = "gy";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.type_definition() end";
-        silent = true;
-        desc = "Goto Type Definition";
-      }
-      {
-        key = "K";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.hover() end";
-        silent = true;
-        desc = "Hover";
-      }
-      {
-        key = "gK";
-        mode = "n";
-        lua = true;
-        action = "function() vim.lsp.buf.signature_help() end";
-        silent = true;
-        desc = "Signature Help";
-      }
-      {
-        key = "<c-k>";
-        mode = "i";
-        lua = true;
-        action = "function() vim.lsp.buf.signature_help() end";
-        silent = true;
-        desc = "Signature Help";
-      }
+      (bindLua [
+        "n"
+        "x"
+      ] "<leader>cf" "function() require('conform').format({ force=true }) end" "Format")
+      (bindLua [ "n" "x" ] "<leader>cF"
+        "function() require('conform').format({ formatters={'injected'}, timeout_ms=3000 }) end"
+        "Format Injected Langs"
+      )
+      (bindLua [ "n" "x" ] "<leader>ca" "function() vim.lsp.buf.code_action() end" "Code Action")
+      (bindLua "n" "<leader>cr" "function() vim.lsp.buf.rename() end" "Rename")
+      (bind "n" "<leader>cl" "<cmd>checkhealth vim.lsp<cr>" "Lsp Info")
+      (bindLua "n" "<leader>co"
+        "function() vim.lsp.buf.code_action({ apply=true, context={only={'source.organizeImports'}} }) end"
+        "Organize Imports"
+      )
+      (bindLua [ "n" "x" ] "<leader>cc" "function() vim.lsp.codelens.run() end" "Run Codelens")
+      (bindLua "n" "<leader>cC" "function() vim.lsp.codelens.refresh() end" "Refresh Codelens")
+      (bindLua "n" "gd" "function() vim.lsp.buf.definition() end" "Goto Definition")
+      (bindLua "n" "gD" "function() vim.lsp.buf.declaration() end" "Goto Declaration")
+      (
+        bindLua "n" "gr" "function() require('fzf-lua').lsp_references() end" "References"
+        // {
+          nowait = true;
+        }
+      )
+      (bindLua "n" "gI" "function() require('fzf-lua').lsp_implementations() end" "Goto Implementation")
+      (bindLua "n" "gy" "function() vim.lsp.buf.type_definition() end" "Goto Type Definition")
+      (bindLua "n" "K" "function() vim.lsp.buf.hover() end" "Hover")
+      (bindLua "n" "gK" "function() vim.lsp.buf.signature_help() end" "Signature Help")
+      (bindLua "i" "<c-k>" "function() vim.lsp.buf.signature_help() end" "Signature Help")
 
       # ── Quickfix / Location list ──────────────────────────────────────
-      {
-        key = "[q";
-        mode = "n";
-        action = "<cmd>cprev<cr>";
-        silent = true;
-        desc = "Previous Quickfix";
-      }
-      {
-        key = "]q";
-        mode = "n";
-        action = "<cmd>cnext<cr>";
-        silent = true;
-        desc = "Next Quickfix";
-      }
+      (bind "n" "[q" "<cmd>cprev<cr>" "Previous Quickfix")
+      (bind "n" "]q" "<cmd>cnext<cr>" "Next Quickfix")
     ];
   };
 }

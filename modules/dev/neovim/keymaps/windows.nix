@@ -1,139 +1,34 @@
+let
+  inherit (import ./_bind.nix) bind;
+in
 {
   flake.modules.neovim.keymaps-windows = {
     config.vim.keymaps = [
       # ── Window navigation ─────────────────────────────────────────────
-      {
-        key = "<C-h>";
-        mode = "n";
-        action = "<C-w>h";
-        silent = true;
-        desc = "Go to Left Window";
-      }
-      {
-        key = "<C-j>";
-        mode = "n";
-        action = "<C-w>j";
-        silent = true;
-        desc = "Go to Lower Window";
-      }
-      {
-        key = "<C-k>";
-        mode = "n";
-        action = "<C-w>k";
-        silent = true;
-        desc = "Go to Upper Window";
-      }
-      {
-        key = "<C-l>";
-        mode = "n";
-        action = "<C-w>l";
-        silent = true;
-        desc = "Go to Right Window";
-      }
+      (bind "n" "<C-h>" "<C-w>h" "Go to Left Window")
+      (bind "n" "<C-j>" "<C-w>j" "Go to Lower Window")
+      (bind "n" "<C-k>" "<C-w>k" "Go to Upper Window")
+      (bind "n" "<C-l>" "<C-w>l" "Go to Right Window")
 
       # ── Window resize ─────────────────────────────────────────────────
-      {
-        key = "<C-Up>";
-        mode = "n";
-        action = "<cmd>resize +2<cr>";
-        silent = true;
-        desc = "Increase Window Height";
-      }
-      {
-        key = "<C-Down>";
-        mode = "n";
-        action = "<cmd>resize -2<cr>";
-        silent = true;
-        desc = "Decrease Window Height";
-      }
-      {
-        key = "<C-Left>";
-        mode = "n";
-        action = "<cmd>vertical resize -2<cr>";
-        silent = true;
-        desc = "Decrease Window Width";
-      }
-      {
-        key = "<C-Right>";
-        mode = "n";
-        action = "<cmd>vertical resize +2<cr>";
-        silent = true;
-        desc = "Increase Window Width";
-      }
+      (bind "n" "<C-Up>" "<cmd>resize +2<cr>" "Increase Window Height")
+      (bind "n" "<C-Down>" "<cmd>resize -2<cr>" "Decrease Window Height")
+      (bind "n" "<C-Left>" "<cmd>vertical resize -2<cr>" "Decrease Window Width")
+      (bind "n" "<C-Right>" "<cmd>vertical resize +2<cr>" "Increase Window Width")
 
       # ── Window splits ─────────────────────────────────────────────────
-      {
-        key = "<leader>-";
-        mode = "n";
-        action = "<C-w>s";
-        silent = true;
-        desc = "Split Window Below";
-      }
-      {
-        key = "<leader>|";
-        mode = "n";
-        action = "<C-w>v";
-        silent = true;
-        desc = "Split Window Right";
-      }
-      {
-        key = "<leader>wd";
-        mode = "n";
-        action = "<C-w>c";
-        silent = true;
-        desc = "Delete Window";
-      }
+      (bind "n" "<leader>-" "<C-w>s" "Split Window Below")
+      (bind "n" "<leader>|" "<C-w>v" "Split Window Right")
+      (bind "n" "<leader>wd" "<C-w>c" "Delete Window")
 
       # ── Tabs ──────────────────────────────────────────────────────────
-      {
-        key = "<leader><tab><tab>";
-        mode = "n";
-        action = "<cmd>tabnew<cr>";
-        silent = true;
-        desc = "New Tab";
-      }
-      {
-        key = "<leader><tab>d";
-        mode = "n";
-        action = "<cmd>tabclose<cr>";
-        silent = true;
-        desc = "Close Tab";
-      }
-      {
-        key = "<leader><tab>]";
-        mode = "n";
-        action = "<cmd>tabnext<cr>";
-        silent = true;
-        desc = "Next Tab";
-      }
-      {
-        key = "<leader><tab>[";
-        mode = "n";
-        action = "<cmd>tabprevious<cr>";
-        silent = true;
-        desc = "Previous Tab";
-      }
-      {
-        key = "<leader><tab>f";
-        mode = "n";
-        action = "<cmd>tabfirst<cr>";
-        silent = true;
-        desc = "First Tab";
-      }
-      {
-        key = "<leader><tab>l";
-        mode = "n";
-        action = "<cmd>tablast<cr>";
-        silent = true;
-        desc = "Last Tab";
-      }
-      {
-        key = "<leader><tab>o";
-        mode = "n";
-        action = "<cmd>tabonly<cr>";
-        silent = true;
-        desc = "Close Other Tabs";
-      }
+      (bind "n" "<leader><tab><tab>" "<cmd>tabnew<cr>" "New Tab")
+      (bind "n" "<leader><tab>d" "<cmd>tabclose<cr>" "Close Tab")
+      (bind "n" "<leader><tab>]" "<cmd>tabnext<cr>" "Next Tab")
+      (bind "n" "<leader><tab>[" "<cmd>tabprevious<cr>" "Previous Tab")
+      (bind "n" "<leader><tab>f" "<cmd>tabfirst<cr>" "First Tab")
+      (bind "n" "<leader><tab>l" "<cmd>tablast<cr>" "Last Tab")
+      (bind "n" "<leader><tab>o" "<cmd>tabonly<cr>" "Close Other Tabs")
     ];
   };
 }

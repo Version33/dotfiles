@@ -1,94 +1,29 @@
+let
+  inherit (import ./_bind.nix) bind;
+in
 {
   flake.modules.neovim.keymaps-editing = {
     config.vim.keymaps = [
       # ── Move lines ────────────────────────────────────────────────────
-      {
-        key = "<A-j>";
-        mode = "n";
-        action = "<cmd>execute 'move .+' . v:count1<cr>==";
-        silent = true;
-        desc = "Move Down";
-      }
-      {
-        key = "<A-k>";
-        mode = "n";
-        action = "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==";
-        silent = true;
-        desc = "Move Up";
-      }
-      {
-        key = "<A-j>";
-        mode = "i";
-        action = "<esc><cmd>m .+1<cr>==gi";
-        silent = true;
-        desc = "Move Down";
-      }
-      {
-        key = "<A-k>";
-        mode = "i";
-        action = "<esc><cmd>m .-2<cr>==gi";
-        silent = true;
-        desc = "Move Up";
-      }
-      {
-        key = "<A-j>";
-        mode = "v";
-        action = ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv";
-        silent = true;
-        desc = "Move Down";
-      }
-      {
-        key = "<A-k>";
-        mode = "v";
-        action = ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv";
-        silent = true;
-        desc = "Move Up";
-      }
+      (bind "n" "<A-j>" "<cmd>execute 'move .+' . v:count1<cr>==" "Move Down")
+      (bind "n" "<A-k>" "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==" "Move Up")
+      (bind "i" "<A-j>" "<esc><cmd>m .+1<cr>==gi" "Move Down")
+      (bind "i" "<A-k>" "<esc><cmd>m .-2<cr>==gi" "Move Up")
+      (bind "v" "<A-j>" ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv" "Move Down")
+      (bind "v" "<A-k>" ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv" "Move Up")
 
       # ── Undo break-points in insert mode ──────────────────────────────
-      {
-        key = ",";
-        mode = "i";
-        action = ",<c-g>u";
-      }
-      {
-        key = ".";
-        mode = "i";
-        action = ".<c-g>u";
-      }
-      {
-        key = ";";
-        mode = "i";
-        action = ";<c-g>u";
-      }
+      (bind "i" "," ",<c-g>u" null)
+      (bind "i" "." ".<c-g>u" null)
+      (bind "i" ";" ";<c-g>u" null)
 
       # ── Better indenting (stay in visual) ─────────────────────────────
-      {
-        key = "<";
-        mode = "x";
-        action = "<gv";
-        desc = "Indent Left";
-      }
-      {
-        key = ">";
-        mode = "x";
-        action = ">gv";
-        desc = "Indent Right";
-      }
+      (bind "x" "<" "<gv" "Indent Left")
+      (bind "x" ">" ">gv" "Indent Right")
 
       # ── Comment above / below ─────────────────────────────────────────
-      {
-        key = "gco";
-        mode = "n";
-        action = "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>";
-        desc = "Add Comment Below";
-      }
-      {
-        key = "gcO";
-        mode = "n";
-        action = "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>";
-        desc = "Add Comment Above";
-      }
+      (bind "n" "gco" "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>" "Add Comment Below")
+      (bind "n" "gcO" "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>" "Add Comment Above")
     ];
   };
 }

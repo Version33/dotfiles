@@ -1,104 +1,26 @@
+let
+  inherit (import ./_bind.nix) bind bindLua;
+in
 {
   flake.modules.neovim.keymaps-motion = {
     config.vim.keymaps = [
       # ── Better up/down (respect wrapped lines) ────────────────────────
-      {
-        key = "j";
-        mode = [
-          "n"
-          "x"
-        ];
-        action = "v:count == 0 ? 'gj' : 'j'";
-        expr = true;
-        silent = true;
-        desc = "Down";
-      }
-      {
-        key = "k";
-        mode = [
-          "n"
-          "x"
-        ];
-        action = "v:count == 0 ? 'gk' : 'k'";
-        expr = true;
-        silent = true;
-        desc = "Up";
-      }
-      {
-        key = "<Down>";
-        mode = [
-          "n"
-          "x"
-        ];
-        action = "v:count == 0 ? 'gj' : 'j'";
-        expr = true;
-        silent = true;
-        desc = "Down";
-      }
-      {
-        key = "<Up>";
-        mode = [
-          "n"
-          "x"
-        ];
-        action = "v:count == 0 ? 'gk' : 'k'";
-        expr = true;
-        silent = true;
-        desc = "Up";
-      }
+      (bind [ "n" "x" ] "j" "v:count == 0 ? 'gj' : 'j'" "Down" // { expr = true; })
+      (bind [ "n" "x" ] "k" "v:count == 0 ? 'gk' : 'k'" "Up" // { expr = true; })
+      (bind [ "n" "x" ] "<Down>" "v:count == 0 ? 'gj' : 'j'" "Down" // { expr = true; })
+      (bind [ "n" "x" ] "<Up>" "v:count == 0 ? 'gk' : 'k'" "Up" // { expr = true; })
 
       # ── Saner n/N — always forward/backward, open folds ──────────────
-      {
-        key = "n";
-        mode = "n";
-        action = "'Nn'[v:searchforward].'zv'";
-        expr = true;
-        silent = true;
-        desc = "Next Search Result";
-      }
-      {
-        key = "n";
-        mode = [
-          "x"
-          "o"
-        ];
-        action = "'Nn'[v:searchforward]";
-        expr = true;
-        silent = true;
-        desc = "Next Search Result";
-      }
-      {
-        key = "N";
-        mode = "n";
-        action = "'nN'[v:searchforward].'zv'";
-        expr = true;
-        silent = true;
-        desc = "Prev Search Result";
-      }
-      {
-        key = "N";
-        mode = [
-          "x"
-          "o"
-        ];
-        action = "'nN'[v:searchforward]";
-        expr = true;
-        silent = true;
-        desc = "Prev Search Result";
-      }
+      (bind "n" "n" "'Nn'[v:searchforward].'zv'" "Next Search Result" // { expr = true; })
+      (bind [ "x" "o" ] "n" "'Nn'[v:searchforward]" "Next Search Result" // { expr = true; })
+      (bind "n" "N" "'nN'[v:searchforward].'zv'" "Prev Search Result" // { expr = true; })
+      (bind [ "x" "o" ] "N" "'nN'[v:searchforward]" "Prev Search Result" // { expr = true; })
 
       # ── Flash treesitter incremental selection ─────────────────────────
-      {
-        key = "<c-space>";
-        mode = [
-          "n"
-          "x"
-        ];
-        lua = true;
-        action = "function() require('flash').treesitter() end";
-        silent = true;
-        desc = "Flash Treesitter Selection";
-      }
+      (bindLua [
+        "n"
+        "x"
+      ] "<c-space>" "function() require('flash').treesitter() end" "Flash Treesitter Selection")
     ];
   };
 }
