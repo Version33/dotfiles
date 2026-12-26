@@ -2,7 +2,7 @@
 
 Every site in `modules/` that papers over something broken or missing upstream
 carries a one-line `# WORKAROUND(<id>)` comment pointing here. Audit with
-`grep -rn 'WORKAROUND(' modules`. Last full check: 2026-12-24.
+`grep -rn 'WORKAROUND(' modules`. Last full check: 2026-12-26.
 
 ## Cargo hook forcing system libraries
 
@@ -15,12 +15,14 @@ remain. The override becomes a harmless no-op (duplicate `buildInputs`
 entries) once fixed, so removing it is cleanup, not urgency.
 
 ### freenet-syslibs — `modules/services/freenet.nix`
-freenet-core's own build lacks `zstd` and jemalloc (`pkg-config` has since
-been added upstream; ours is now a duplicate).
+freenet-core's `package.nix` declares no `nativeBuildInputs`/`buildInputs`,
+so `pkg-config`, `zstd` and jemalloc are all ours (upstream has `pkg-config`
+in its devShell only). Without the override the build stops in `zstd-sys`:
+"The pkg-config command could not be found".
 Uses `rust-jemalloc-sys-unprefixed` because the workspace enables
 `unprefixed_malloc_on_supported_platforms` (prefixed → undefined `mallocx`).
 **Remove when** upstream `package.nix` declares these (check after
-`tack update freenet`). Not fixed upstream as of 2026-12-24.
+`tack update freenet`). Not fixed upstream as of 2026-12-26.
 
 ## Waiting on nixpkgs
 
@@ -28,7 +30,32 @@ Uses `rust-jemalloc-sys-unprefixed` because the workspace enables
 libratbag 0.18 and piper 0.8 lack G502 X Plus support (libratbag PRs #1693,
 #1728; piper `logitech-g502-x-plus.svg`). Both built from master snapshots.
 **Remove when** nixpkgs ships libratbag > 0.18 / piper > 0.8. Still 0.18 / 0.8
-in the locked nixpkgs as of 2026-12-24.
+in the locked nixpkgs as of 2026-12-26.
+
+### deadlock-mod-manager-pnpm — `modules/gaming/apps.nix`
+The package pins `pnpm_11_27_0`, which nixpkgs marks insecure
+(CVE-2026-151531/151532), so evaluation refuses. Overridden to `pnpm_11`;
+the `pnpmDeps` hash is unchanged with 11.29.1.
+**Remove when** nixpkgs' `deadlock-mod-manager` no longer takes
+`pnpm_11_27_0` (the override then fails with an unexpected-argument error).
+Added 2026-12-26.
+
+### git-ignore-assets — `modules/base/cli/tools.nix`
+git-ignore's `build.rs` writes man page/completions four levels above
+`OUT_DIR`; with the current cargo build-dir layout that is
+`$releaseDir/assets`, not the `$releaseDir/../assets` nixpkgs' `postInstall`
+reads. `postInstall` overridden with the new path.
+**Remove when** `nix build nixpkgs#git-ignore` succeeds from the locked
+nixpkgs. Added 2026-12-26.
+
+### python-doc-build — `modules/dev/tools.nix`, `modules/users/_hacking-tools.nix`
+`documentation.doc.enable` makes `system-path` install `python3.doc`, whose
+Sphinx build fails in the locked nixpkgs (`tools/static/search_scorer.js`
+not found) and is not in the binary cache. The `doc` attribute is stripped
+from `python3` in `systemPackages`, so only the HTML docs are lost.
+**Remove when** `nix build nixpkgs#python3.doc` succeeds from the locked
+nixpkgs. Added 2026-12-26; fixed on nixpkgs master the day before
+(NixOS/nixpkgs#607275), so the first bump that includes it clears this.
 
 ### lact-yaml-int-keys — `modules/hosts/k0or/amdgpu.nix`
 `services.lact.settings` renders the fan curve's integer keys as quoted YAML
@@ -53,6 +80,8 @@ per-package overrides are declarative and cover every launch path, so they stay.
 ## Waiting on project upstreams
 
 ### dux-shell-patches — `modules/desktop/dux-shell.nix`
+Symptom without it: the keybind popup (Mod+Shift+/) opens empty. Re-tested
+on 2.2.0, 2026-12-26: still needed.
 One source patch; **it breaks `patchPhase` when upstream touches the
 patched lines** (happened on the 2026-11-11 bump — regenerate with
 `sed 's/Name\.String()/Name.ValueString()/g'` + `diff -u` against the new
@@ -69,26 +98,12 @@ clients (JUCE in wine/yabridge, e.g. ShaperBox 3) dismiss instantly.
 a release with it. The PR is ours and has been a draft since 2026-10-02 with
 no reviews; it will not merge unless it is taken out of draft.
 
-### tobiifree-zig — `modules/hardware/_tobiifree.nix` (module disabled)
-Upstream follows our nixpkgs, where `zig` is 0.17; the driver targets 0.15.
-Upstream now pins `zig_0_15` for one package but another still uses
-`pkgs.zig`. We pin `zig_0_15` for both.
-**Remove when** the upstream flake pins zig everywhere.
-
 ### goofcord-agc-volume — `modules/desktop/goofcord.nix`
 Chromium's `WebRtcAllowInputVolumeAdjustment` lets WebRTC's gain control write
 the system microphone volume. GoofCord has no setting for it, so we unpack
 `app.asar`, append the feature to its disabled-features list and repack.
 **Breaks the build** (`--replace-fail`) when upstream changes that list.
 **Remove when** GoofCord disables the feature or exposes a setting.
-
-### wireplumber-reprobe — `modules/audio/pipewire.nix`
-WirePlumber sometimes finishes ALSA probing with a card reporting zero
-profiles; pipewire-pulse then exposes a NULL active profile, which crashes
-Steam's bundled `libaudio.so`. A user oneshot restarts WirePlumber when it
-sees that state.
-**Remove when** the unit has logged no restart for a few weeks
-(`journalctl --user -u wireplumber-reprobe`).
 
 ### rtl8126-forced-slave — `modules/hosts/k0or/network.nix`
 On the 5 Gbps link to the BGW320-505 (fw 6.40.4) the RTL8126 (r8169) corrupts

@@ -1,6 +1,6 @@
---- a/internal/keybinds/providers/niri_parser.go	2026-11-11 18:58:53.049889462 -0500
-+++ b/internal/keybinds/providers/niri_parser.go	2026-11-11 18:58:53.050631425 -0500
-@@ -381,7 +381,7 @@
+--- a/internal/keybinds/providers/niri_parser.go
++++ b/internal/keybinds/providers/niri_parser.go
+@@ -394,7 +394,7 @@
  
  func niriBoundActions(bindNode *document.Node) (press, release *document.Node) {
  	for _, child := range bindNode.Children {
@@ -9,16 +9,16 @@
  		case "press":
  			if len(child.Children) > 0 {
  				press = child.Children[0]
-@@ -400,7 +400,7 @@
+@@ -413,7 +413,7 @@
  }
  
- func niriActionNameArgs(actionNode *document.Node) (string, []string) {
+ func niriActionNameArgs(actionNode *document.Node) (string, []string, []bool) {
 -	action := actionNode.Name.String()
 +	action := actionNode.Name.ValueString()
+ 	_, intArgs := niriIntArgActions[action]
  	var args []string
- 	for _, arg := range actionNode.Arguments {
- 		args = append(args, arg.ValueString())
-@@ -556,7 +556,7 @@
+ 	var quoted []bool
+@@ -579,7 +579,7 @@
  
  func (p *NiriParser) processNodes(nodes []*document.Node, section *NiriSection, baseDir string) {
  	for _, node := range nodes {
@@ -27,7 +27,7 @@
  
  		switch name {
  		case "include":
-@@ -580,7 +580,7 @@
+@@ -603,7 +603,7 @@
  		if value == "" {
  			continue
  		}
@@ -36,7 +36,7 @@
  		case "mod-key":
  			p.modKey = value
  		case "mod-key-nested":
-@@ -627,7 +627,7 @@
+@@ -650,7 +650,7 @@
  	}
  
  	for _, child := range node.Children {
@@ -45,7 +45,7 @@
  			continue
  		}
  		p.extractBinds(child, "Alt-Tab")
-@@ -649,7 +649,7 @@
+@@ -672,7 +672,7 @@
  }
  
  func (p *NiriParser) parseKeybindNode(node *document.Node, _ string) *NiriKeyBinding {

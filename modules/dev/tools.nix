@@ -9,7 +9,8 @@
       ++ (with pkgs; [
         # Agents
         omp # oh-my-pi agent CLI
-        python3 # omp's `eval` py kernel needs a bare interpreter on PATH
+        # WORKAROUND(python-doc-build): python3.doc fails to build — see WORKAROUNDS.md
+        (removeAttrs python3 [ "doc" ]) # omp's `eval` py kernel needs a bare interpreter on PATH
         claude-code
 
         # Compilers & build tools

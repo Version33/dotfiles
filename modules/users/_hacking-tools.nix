@@ -241,7 +241,8 @@
         ])
         # Languages & runtime
         ++ (with pkgs; [
-          python3 # Python interpreter
+          # WORKAROUND(python-doc-build): python3.doc fails to build — see WORKAROUNDS.md
+          (removeAttrs python3 [ "doc" ]) # Python interpreter
           # perl # Perl interpreter (rarely used as standalone CLI)
           # ruby # Ruby interpreter (rarely used as standalone CLI)
           # php # PHP CLI (rarely used as standalone CLI)

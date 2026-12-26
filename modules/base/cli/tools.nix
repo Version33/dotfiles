@@ -44,7 +44,14 @@
           delta
           gh
           bat
-          git-ignore
+          # WORKAROUND(git-ignore-assets): cargo's new build-dir layout moved the generated assets — see WORKAROUNDS.md
+          (git-ignore.overrideAttrs {
+            postInstall = ''
+              assets=$releaseDir/assets
+              installManPage $assets/git-ignore.1
+              installShellCompletion $assets/git-ignore.{bash,fish} --zsh $assets/_git-ignore
+            '';
+          })
           gitleaks
           git-secrets
         ])
