@@ -58,20 +58,18 @@
       };
     };
 
-    # Fix permissions for Sonarr/Radarr to write to library directories
-    # systemd.services.sonarr.serviceConfig.UMask = "0002";
-
-    # systemd.services.radarr.serviceConfig.UMask = "0002";
-
     # Add jellyfin user to video group for hardware acceleration
     systemd.services.jellyfin.serviceConfig.SupplementaryGroups = [ "video" ];
 
-    # Fix existing directory permissions to use media group
+    # Setgid media-group roots. The services create group-writable files on
+    # their own (UMask 0002); the Z lines repair media copied in by hand.
+    # `~` keeps setgid to directories and never adds execute bits to files;
+    # `-` leaves ownership alone.
     systemd.tmpfiles.rules = [
       "d /mnt/bigdisk/nixarr 2775 root media - -"
-      "Z /mnt/bigdisk/nixarr 2775 root media - -"
+      "Z /mnt/bigdisk/nixarr ~2775 - media - -"
       "d /mnt/bigdisk/qbittorrent 2775 root media - -"
-      "Z /mnt/bigdisk/qbittorrent 2775 root media - -"
+      "Z /mnt/bigdisk/qbittorrent ~2775 - media - -"
     ];
 
     # Caddy reverse proxy configuration
@@ -89,8 +87,7 @@
       };
     };
 
-    # Firewall configuration for local network access
-    networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [
+    homeserver.lanTCPPorts = [
       8096 # Jellyfin
       5055 # Jellyseerr
       7878 # Radarr

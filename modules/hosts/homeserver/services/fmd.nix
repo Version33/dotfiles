@@ -3,7 +3,7 @@
   flake.modules.nixos.homeserver =
     { pkgs, ... }:
     {
-      networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [
+      homeserver.lanTCPPorts = [
         8082 # FMD Server web UI / app registration
       ];
 

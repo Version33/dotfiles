@@ -34,7 +34,7 @@
         };
       };
 
-      networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [ 25575 ];
+      homeserver.lanTCPPorts = [ 25575 ];
     };
 
 }

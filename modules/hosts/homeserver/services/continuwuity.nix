@@ -3,8 +3,6 @@
   flake.modules.nixos.homeserver = _: {
     # Continuwuity - community-driven Matrix homeserver (Rust, fork of conduwuit/Conduit)
     # Documentation: https://continuwuity.org
-    # After first deploy, register your admin user via any Matrix client, then set
-    # allow_registration = false and remove registration_token_file.
 
     services.matrix-continuwuity = {
       enable = true;
@@ -20,8 +18,7 @@
         # The Matrix server_name that appears in user IDs: @user:versionthirtythr.ee
         server_name = "versionthirtythr.ee";
 
-        # Set to true on first deploy to register the initial admin user,
-        # then flip to false once your admin account is created.
+        # Only needed (temporarily) to register a new account.
         allow_registration = false;
 
         trusted_servers = [ "matrix.org" ];

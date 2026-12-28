@@ -7,7 +7,7 @@
       ...
     }:
     {
-      networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [ 8123 ];
+      homeserver.lanTCPPorts = [ 8123 ];
       services.home-assistant = {
         enable = true;
         extraComponents = [

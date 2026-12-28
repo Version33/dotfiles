@@ -27,8 +27,7 @@
       };
     };
 
-    # Firewall configuration for local network access
-    networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [
+    homeserver.lanTCPPorts = [
       8080 # qBittorrent Web UI
     ];
   };

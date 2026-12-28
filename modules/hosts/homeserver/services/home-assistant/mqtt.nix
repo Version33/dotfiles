@@ -4,7 +4,7 @@
     { pkgs, ... }:
     {
 
-      networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [ 8081 ];
+      homeserver.lanTCPPorts = [ 8081 ];
 
       services = {
         zigbee2mqtt = {
