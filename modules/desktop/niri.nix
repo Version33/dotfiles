@@ -54,6 +54,9 @@
           # Disable the top-left hot corner (overview trigger).
           gestures.hot-corners.off = _: { };
 
+          # DMS provides the keybind cheatsheet; skip niri's startup overlay.
+          hotkey-overlay.skip-at-startup = _: { };
+
           # Prefer no client side decorations.
           prefer-no-csd = _: { };
 
