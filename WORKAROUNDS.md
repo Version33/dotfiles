@@ -57,6 +57,14 @@ from `python3` in `systemPackages`, so only the HTML docs are lost.
 nixpkgs. Added 2026-12-26; fixed on nixpkgs master the day before
 (NixOS/nixpkgs#607275), so the first bump that includes it clears this.
 
+### zwave-js-server-node26 — `modules/hosts/homeserver/services/home-assistant/zwave-js.nix`
+Since nixpkgs' default `nodejs` became 26, the package's `postbuild`
+(`esm2cjs`, via yargs' bin script) dies with "require is not defined in ES
+module scope", and the result is not in the binary cache. Built with
+`nodejs_24` instead, which also becomes its runtime.
+**Remove when** `nix build nixpkgs#zwave-js-server` succeeds from the locked
+nixpkgs. Added 2026-12-27.
+
 ### lact-yaml-int-keys — `modules/hosts/k0or/amdgpu.nix`
 `services.lact.settings` renders the fan curve's integer keys as quoted YAML
 strings (Nix attribute names are strings); the daemon then rejects the whole
