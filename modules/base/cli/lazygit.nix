@@ -11,7 +11,18 @@
     {
       packages.lazygit = inputs.wrapper-modules.lib.wrapPackage {
         inherit pkgs;
-        package = pkgs.lazygit;
+        # WORKAROUND(lazygit-0.69): nixos-unstable still ships 0.68.0 — see WORKAROUNDS.md
+        package = pkgs.lazygit.overrideAttrs (
+          finalAttrs: _old: {
+            version = "0.69.0";
+            src = pkgs.fetchFromGitHub {
+              owner = "jesseduffield";
+              repo = "lazygit";
+              tag = "v${finalAttrs.version}";
+              hash = "sha256-/Q3rI0vrPCjG4s8tEGkwrOjGQ/816LqpPdVGRKhTEV8=";
+            };
+          }
+        );
         flags = {
           "--use-config-file" = toString themeFile;
         };

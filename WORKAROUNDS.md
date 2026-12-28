@@ -32,6 +32,12 @@ libratbag 0.18 and piper 0.8 lack G502 X Plus support (libratbag PRs #1693,
 **Remove when** nixpkgs ships libratbag > 0.18 / piper > 0.8. Still 0.18 / 0.8
 in the locked nixpkgs as of 2026-12-26.
 
+### lazygit-0.69 — `modules/base/cli/lazygit.nix`
+The locked nixpkgs has lazygit 0.68.0; 0.69.0 is on nixpkgs master only.
+Version and source are overridden with master's hash.
+**Remove when** nixpkgs' `lazygit` is ≥ 0.69.0. Still 0.68.0 on
+nixos-unstable as of 2026-12-28.
+
 ### deadlock-mod-manager-pnpm — `modules/gaming/apps.nix`
 The package pins `pnpm_11_27_0`, which nixpkgs marks insecure
 (CVE-2026-151531/151532), so evaluation refuses. Overridden to `pnpm_11`;
