@@ -64,9 +64,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "67c4d7923cd6474b91bfb9a775a0dd65f6f80d74",
-    "narHash": "sha256-L8YUqQKQT4o8sHc/4ZFOBtEqdZxzWbcYExMCAff3PRI=",
-    "lastModified": 1798376076,
+    "rev": "d5e5055f2e7109b55df0c4ef32187ecf7cd4830f",
+    "narHash": "sha256-Yyo2hrZHmHMK6QYpovN/RPk/NnmwRr+/rH1SkHpu1ME=",
+    "lastModified": 1798473549,
     "public": true
   },
   "flake-parts": {
@@ -82,9 +82,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "f104c1df071c2cde08ed989ae6de28cc7c91f6b8",
-    "narHash": "sha256-+EHB45KEQzxVINOHaFwlhBjeUHaN3DZ2BCUFwGGU/tI=",
-    "lastModified": 1798420113,
+    "rev": "6e597778502c649634fc9f2123cb93989e968d88",
+    "narHash": "sha256-xcv+IFla5E6b1s/WnOTg/TAK0YY/xhCa51jEu7V+sbQ=",
+    "lastModified": 1798466526,
     "public": true
   },
   "import-tree": {
@@ -124,9 +124,9 @@
     "type": "github",
     "owner": "Infinidoge",
     "repo": "nix-minecraft",
-    "rev": "26a7739286a8400cd13c03fa63f653687ca2fe76",
-    "narHash": "sha256-FDkQURy7vi9eIhEmqKWMk6GYWkdTQb75q+ONZs3I7pc=",
-    "lastModified": 1798348807,
+    "rev": "87ff02a3ec99fdbe02ffd23eaeaec8286daff154",
+    "narHash": "sha256-LwqurerrRfsvg0jkXZnqSur5nJmWL5G/uLw5jsJb09A=",
+    "lastModified": 1798437046,
     "public": true
   },
   "nixarr": {
@@ -160,9 +160,9 @@
     "type": "github",
     "owner": "rust-lang",
     "repo": "rust-analyzer",
-    "rev": "28ea28964d5e8630bceedf6edb1bc86b325add4a",
-    "narHash": "sha256-q/tzVdThSqY/Y/EtNFduCMGMtP0Oeq9SF2UPrvR9PGA=",
-    "lastModified": 1798309429
+    "rev": "49d15658bf901401c31c7edb97e1187eef2fd169",
+    "narHash": "sha256-FT73vt93uXraKRlUGO+E5AEKI6PPJ3ssM7UzQheIcE8=",
+    "lastModified": 1798444634
   },
   "rust-overlay": {
     "type": "github",
