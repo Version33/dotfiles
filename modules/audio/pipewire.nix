@@ -3,8 +3,6 @@
   flake.modules.nixos.pipewire =
     { pkgs, ... }:
     {
-      # Enable sound with pipewire.
-      services.pulseaudio.enable = false;
       security.rtkit.enable = true;
 
       # Realtime scheduling and locked memory for members of `audio`.
@@ -33,7 +31,6 @@
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        wireplumber.enable = true;
 
         # Low-latency quantum (128-256) for gaming; needs a fast CPU to avoid xruns.
         extraConfig.pipewire."92-low-latency" = {

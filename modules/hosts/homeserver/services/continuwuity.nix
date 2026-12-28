@@ -47,11 +47,6 @@
     networking.firewall.allowedTCPPorts = [
       8448 # Matrix federation
     ];
-
-    # LAN direct access to the Continuwuity port (optional, for local clients)
-    networking.firewall.interfaces."enp0s31f6".allowedTCPPorts = [
-      6167 # Continuwuity internal port
-    ];
   };
 
 }

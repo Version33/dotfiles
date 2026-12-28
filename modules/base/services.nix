@@ -4,13 +4,7 @@
     {
       programs.dconf.enable = true;
 
-      services = {
-        dbus = {
-          enable = true;
-          implementation = "broker";
-        };
-        fwupd.enable = true; # firmware updates over D-Bus
-      };
+      services.fwupd.enable = true; # firmware updates over D-Bus
 
       # Alert on system resource saturation (PSI).
       systemd.packages = [ pkgs.psi-notify ];

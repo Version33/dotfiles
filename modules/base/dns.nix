@@ -3,7 +3,7 @@
   flake.modules.nixos.dns = _: {
     # Enable Encrypted DNS
 
-    # If using systemd-networkd: it defaults resolved on, which would fight
+    # networkd (enabled in `base`) defaults resolved on, which would fight
     # resolvconf below. Without resolved, networkd ignores DHCP-supplied DNS.
     services.resolved.enable = false;
 

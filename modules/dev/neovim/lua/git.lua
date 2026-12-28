@@ -6,8 +6,7 @@ Snacks.toggle.new({
     return config.signcolumn ~= false
   end,
   set = function(state)
-    local gs = require("gitsigns")
-    if state then gs.toggle_signs(true) else gs.toggle_signs(false) end
+    require("gitsigns").toggle_signs(state)
   end,
 }):map("<leader>uG")
 

@@ -3,7 +3,7 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      # audio-nix's 6.1.x lags upstreamm, manually wrapped
+      # audio-nix's 6.1.x lags upstream, manually wrapped
       version = "6.1.10";
       unwrapped = inputs.audio-nix.packages.${system}.bitwig-studio6-1-unwrapped.overrideAttrs {
         inherit version;

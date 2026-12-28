@@ -361,7 +361,7 @@
         binaryen # wasm-opt and other WASM tools
 
         # Cargo extensions
-        cargo-edit # `cargo add`, `cargo rm`, `cargo upgrade`
+        cargo-edit # `cargo upgrade`, `cargo set-version` (`add`/`rm` are built into cargo)
         cargo-audit # Audit Cargo.lock for security advisories
         cargo-watch # `cargo watch` — re-run on file changes
         cargo-nextest # Faster test runner with better output

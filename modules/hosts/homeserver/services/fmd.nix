@@ -21,7 +21,6 @@
         wantedBy = [ "multi-user.target" ];
 
         serviceConfig = {
-          Type = "simple";
           User = "fmd-server";
           Group = "fmd-server";
           ExecStart = "${pkgs.fmd-server}/bin/fmd-server serve";

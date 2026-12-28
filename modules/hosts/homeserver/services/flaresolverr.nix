@@ -9,7 +9,6 @@
         wantedBy = [ "multi-user.target" ];
 
         serviceConfig = {
-          Type = "simple";
           User = "flaresolverr";
           Group = "media";
           ExecStart = "${pkgs.flaresolverr}/bin/flaresolverr";

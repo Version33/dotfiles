@@ -121,15 +121,10 @@
       evo-wireplumber-config = pkgs.writeTextDir "50-evo-routing.conf" ''
         monitor.alsa.rules = [
           {
-            matches = [{ "node.name" = "alsa_output.usb-Audient_EVO8-*" }]
-            actions = {
-              update-props = {
-                session.suspend-timeout-seconds = 0
-              }
-            }
-          }
-          {
-            matches = [{ "node.name" = "alsa_input.usb-Audient_EVO8-*" }]
+            matches = [
+              { "node.name" = "alsa_output.usb-Audient_EVO8-*" }
+              { "node.name" = "alsa_input.usb-Audient_EVO8-*" }
+            ]
             actions = {
               update-props = {
                 session.suspend-timeout-seconds = 0

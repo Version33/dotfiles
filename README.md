@@ -11,7 +11,7 @@ just switch
 # Or manually (plain output)
 sudo nixos-rebuild switch --flake .#k0or
 
-# Build without switching (plain output)
+# Build without switching
 just build
 
 # Update tack pins (.tack/), switch to new config, and commit the lock

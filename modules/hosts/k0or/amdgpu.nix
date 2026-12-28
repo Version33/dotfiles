@@ -8,9 +8,6 @@
       ...
     }:
     {
-      # Load AMD GPU driver for Xorg and Wayland
-      services.xserver.videoDrivers = [ "amdgpu" ];
-
       # https://search.nixos.org/options?channel=unstable&query=hardware.amdgpu
       hardware.amdgpu.overdrive.enable = true; # exposes voltage/clock offsets to LACT
 

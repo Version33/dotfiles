@@ -7,10 +7,9 @@
       environment.systemPackages = with pkgs; [
         # Network utilities
         wget
-        curl
 
         # Modern CLI tools
-        kitty # xterm-kitty terminfo
+        kitty.terminfo # xterm-kitty, for ssh from the desktop
         ripgrep # Fast grep
         fd # Fast find
         bat # Cat with syntax highlighting

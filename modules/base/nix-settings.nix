@@ -10,9 +10,6 @@
           "flakes"
         ];
 
-        # Performance (store deduplication runs nightly, see `optimise` below)
-        cores = 0; # Use all cores per build job (0 = all available)
-
         # Network & Download Settings
         http-connections = 50; # Increase from default 25 for faster parallel downloads
 

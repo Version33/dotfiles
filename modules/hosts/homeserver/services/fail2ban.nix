@@ -16,10 +16,6 @@
         maxtime = "168h";
         overalljails = true;
       };
-      jails.sshd.settings = {
-        enabled = true;
-        port = 22;
-      };
     };
   };
 
