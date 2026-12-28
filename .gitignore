@@ -1,7 +1,4 @@
-.aider*
-.env
 .claude*
-.crush*
 .direnv/
 result
 nixos.qcow2

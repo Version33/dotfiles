@@ -367,9 +367,7 @@
         cargo-nextest # Faster test runner with better output
         cargo-outdated # Check for outdated dependencies
 
-        # Build dependencies
-        pkg-config
-        openssl
+        openssl # `openssl` CLI
       ]);
 
       # `cargo nt` runs nextest; `cargo test` stays too since nextest skips doctests.

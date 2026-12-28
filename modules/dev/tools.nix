@@ -20,7 +20,6 @@
         clang
         lld
         lldb
-        musl
         upx
 
         # Language servers

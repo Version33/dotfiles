@@ -34,7 +34,5 @@
     services.udev.extraRules = ''
       SUBSYSTEM=="usb", ENV{ID_VENDOR_ID}=="2982", ENV{ID_MODEL_ID}=="1969", MODE="0660", GROUP="audio"
     '';
-    # Ableton Link peer discovery.
-    # networking.firewall.allowedUDPPorts = [ 20808 ];
   };
 }

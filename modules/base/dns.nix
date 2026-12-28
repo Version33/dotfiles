@@ -34,20 +34,14 @@
         };
 
         # You can choose a specific set of servers from https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+        # Blocking resolvers only: queries are spread across the whole list, so
+        # one unfiltered entry would let a share of lookups bypass the blocking.
         server_names = [
-          "cloudflare"
-          "cloudflare-ipv6"
           "cloudflare-security"
           "cloudflare-security-ipv6"
           "adguard-dns-doh"
           "mullvad-adblock-doh"
-          "mullvad-doh"
-          "nextdns"
-          "nextdns-ipv6"
           "quad9-dnscrypt-ipv4-filter-pri"
-          "google"
-          "google-ipv6"
-          "ibksturm"
         ];
       };
     };
