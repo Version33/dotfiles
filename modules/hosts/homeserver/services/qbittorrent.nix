@@ -4,8 +4,6 @@
     # QBitTorrent - Torrent client with web UI
     services.qbittorrent = {
       enable = true;
-      # Web UI runs on port 8080 by default
-      openFirewall = true;
 
       # Run as a specific user
       user = "qbittorrent";

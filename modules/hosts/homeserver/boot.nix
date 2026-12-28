@@ -16,12 +16,6 @@
         };
         # Latest kernel for best hardware support
         kernelPackages = pkgs.linuxPackages_latest;
-        # Required kernel modules for LVM and device mapper
-        kernelModules = [
-          "dm-thin-pool"
-          "dm-snapshot"
-          "dm-mirror"
-        ];
       };
     };
 

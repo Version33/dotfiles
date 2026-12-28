@@ -30,7 +30,6 @@
         sqlite
 
         # Media
-        mpv
         yt-dlp
         ffmpeg
 

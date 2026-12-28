@@ -17,7 +17,6 @@
 
   flake.modules.nixos.homeserver = {
     system.stateVersion = "25.05";
-    time.hardwareClockInLocalTime = true;
 
     # No `nh clean` here; collect garbage on a timer.
     nix.gc = {
