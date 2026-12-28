@@ -57,7 +57,11 @@
 
               # starship init embeds the unwrapped binary's current_exe(), bypassing
               # the wrapper's env at each prompt call — export its config path here.
-              set -gx STARSHIP_CONFIG ${starship.configFile}
+              if set -q SSH_CONNECTION
+                set -gx STARSHIP_CONFIG ${starship.sshConfigFile}
+              else
+                set -gx STARSHIP_CONFIG ${starship.configFile}
+              end
               ${lib.getExe starship} init fish | source
 
               # direnv hook
@@ -123,6 +127,8 @@
       programs.direnv = {
         enable = true;
         nix-direnv.enable = true;
+        # The wrapped fish hooks direnv itself.
+        enableFishIntegration = false;
       };
     };
 }

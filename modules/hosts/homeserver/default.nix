@@ -8,6 +8,7 @@
     ]
     ++ (with config.flake.modules.nixos; [
       base
+      fish # same wrapped shell as the desktop
 
       # Everything else is server-only: every file in this folder writes to
       # this name.
