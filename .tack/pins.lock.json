@@ -82,9 +82,9 @@
     "type": "github",
     "owner": "freenet",
     "repo": "freenet-core",
-    "rev": "013add3cfa68b46545a2c3824354fb3e2946b0bf",
-    "narHash": "sha256-LyMsiZighyfI3bgvSsKnI/S7RAtEzvF0T7rVdzvL4U8=",
-    "lastModified": 1798575687,
+    "rev": "de33bd43eeee1c457611f8aa89e9594b280cad29",
+    "narHash": "sha256-1clQ6XG7uJCBf+8zwqPLu8xtyvgNSJPSOM3S3HFlr64=",
+    "lastModified": 1798597552,
     "public": true
   },
   "import-tree": {
@@ -205,18 +205,18 @@
     "type": "github",
     "owner": "numtide",
     "repo": "treefmt-nix",
-    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
-    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
-    "lastModified": 1796678579,
+    "rev": "92832c14a6cf82a569141f2b3399acf114c16d33",
+    "narHash": "sha256-/fq1kkwCDiBaVTppsQ7Ql3ksjweIrF8PG2Phs+OlS7c=",
+    "lastModified": 1798583734,
     "public": true
   },
   "wrapper-modules": {
     "type": "github",
     "owner": "BirdeeHub",
     "repo": "nix-wrapper-modules",
-    "rev": "7689a824420d36f24e1c1c444951486f3cbd14ef",
-    "narHash": "sha256-bdUSluiFW641w+kz+KPA7kbCQJuRvoRh4zcdx2WLr+4=",
-    "lastModified": 1798166264,
+    "rev": "e1ccd7c750f2766960e6dc3d5e7a5d2044461a1a",
+    "narHash": "sha256-Y7S2o9Hi0R/rfEdY3aZ6DcBBhX4zLl8A/qyDrwjzhFU=",
+    "lastModified": 1798602641,
     "public": true
   }
 }

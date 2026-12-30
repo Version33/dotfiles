@@ -1,4 +1,5 @@
 # GTK file manager so it picks up adw-gtk3 + DMS's matugen gtk.css for free.
+{ self, ... }:
 {
   flake.modules.nixos.nautilus =
     { pkgs, ... }:
@@ -7,6 +8,7 @@
         nautilus
         file-roller # archive tool + Extract/Compress context menus
         ffmpegthumbnailer # video thumbnails
+        self.packages.${stdenv.hostPlatform.system}."3mfthumb" # STL/3MF/glTF thumbnails
       ];
 
       services.gvfs.enable = true; # trash, MTP, network shares
