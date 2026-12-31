@@ -38,14 +38,6 @@ Version and source are overridden with master's hash.
 **Remove when** nixpkgs' `lazygit` is ≥ 0.69.0. Still 0.68.0 on
 nixos-unstable as of 2026-12-28.
 
-### deadlock-mod-manager-pnpm — `modules/gaming/apps.nix`
-The package pins `pnpm_11_27_0`, which nixpkgs marks insecure
-(CVE-2026-151531/151532), so evaluation refuses. Overridden to `pnpm_11`;
-the `pnpmDeps` hash is unchanged with 11.29.1.
-**Remove when** nixpkgs' `deadlock-mod-manager` no longer takes
-`pnpm_11_27_0` (the override then fails with an unexpected-argument error).
-Added 2026-12-26.
-
 ### git-ignore-assets — `modules/base/cli/tools.nix`
 git-ignore's `build.rs` writes man page/completions four levels above
 `OUT_DIR`; with the current cargo build-dir layout that is
