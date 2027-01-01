@@ -29,6 +29,7 @@
       cli-extras
       instantcli # gpg agent with a Qt pinentry
       freenet
+      ajax # local LLM, started by hand
       tailscale
       vm
 
